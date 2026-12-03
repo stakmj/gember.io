@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gember · CRM and PSA for professional services</title>
+<meta name="description" content="Gember is the CRM and PSA built by an operator who spent twenty years running services P&Ls. Win the work. Run the work. Know the numbers.">
+<meta property="og:title" content="Gember · Win the work. Run the work. Know the numbers.">
+<meta property="og:description" content="The CRM and PSA for professional services, built by 3Gingers Consulting. Every answer cites the record it came from.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gember.io/">
+<meta property="og:image" content="https://gember.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gember · Win the work. Run the work. Know the numbers.">
+<meta name="twitter:description" content="The CRM and PSA for professional services, built by 3Gingers Consulting.">
+<meta name="twitter:image" content="https://gember.io/assets/og.png">
+<link rel="canonical" href="https://gember.io/">
+<meta name="theme-color" content="#17120F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Archivo";src:url("fonts/Archivo-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Archivo";src:url("fonts/Archivo-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:"Archivo";src:url("fonts/Archivo-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Newsreader";src:url("fonts/Newsreader-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+  :root{
+    --ink:#17120F; --ash:#2A2320; --bone:#EDE6DC; --copper:#E2703A; --copper-text:#A84A18; --warm-strong:#655B52;
+    --warm:#8A7E74; --muted:#A89C91; --line:#3A322C;
+    --line-bone:rgba(23,18,15,.16); --line-ink:rgba(237,230,220,.16);
+    --body:rgba(23,18,15,.78); --body-ink:rgba(237,230,220,.82);
+    --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bone);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:var(--copper);color:var(--ink)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 44px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--copper);color:var(--ink);padding:10px 16px;font-family:var(--sans);font-weight:600;font-size:13px;z-index:50}
+  .skip:focus{left:12px;top:12px}
+  :focus-visible{outline:2px solid var(--copper-text);outline-offset:3px}
+
+  .label{font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--copper);flex:0 0 auto}
+
+  /* top rail */
+  .rail{background:var(--ink);color:var(--muted)}
+  .rail .wrap{display:flex;align-items:center;justify-content:space-between;height:34px;gap:20px}
+  .rail .label{font-size:10px;letter-spacing:.22em;color:#B3A79B}
+  .rail a{color:#B3A79B}
+  .rail a:hover{color:var(--bone)}
+
+  /* masthead */
+  .mast{background:var(--bone);border-bottom:1px solid var(--line-bone)}
+  .mast .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:28px}
+  .brand svg{height:42px;width:auto}
+  .nav{display:flex;align-items:center;gap:30px}
+  .nav a{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,18,15,.72);padding:6px 0;border-bottom:1px solid transparent}
+  .nav a:hover{color:var(--ink);border-bottom-color:var(--copper)}
+  .pill{display:inline-flex;align-items:center;gap:9px;background:var(--copper);color:var(--ink);border-radius:2px;padding:12px 19px;font-family:var(--sans);font-weight:600;font-size:13.5px;letter-spacing:.01em;transition:background .18s ease}
+  .pill:hover{background:#C85F2C}
+  .pill .pt{width:5px;height:5px;border-radius:50%;background:var(--ink)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:64px;align-items:end;padding:92px 0 96px}
+  .kicker{display:flex;align-items:center;gap:11px;color:var(--copper-text)}
+  h1{font-family:var(--sans);font-weight:700;font-size:clamp(44px,5.6vw,72px);line-height:.99;letter-spacing:-.035em;margin-top:26px}
+  h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--copper-text);letter-spacing:-.015em}
+  h1 .l{display:block}
+  .lede{font-size:clamp(18px,1.55vw,21px);line-height:1.55;color:var(--body);max-width:48ch;margin-top:28px}
+  .actions{display:flex;align-items:center;gap:26px;margin-top:34px;flex-wrap:wrap}
+  .tlink{font-family:var(--sans);font-weight:600;font-size:13.5px;letter-spacing:.02em;border-bottom:1px solid var(--line-bone);padding-bottom:3px}
+  .tlink:hover{border-bottom-color:var(--ink)}
+  .hero-meta{margin-top:44px;display:flex;align-items:center;gap:10px;color:var(--warm-strong);font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+
+  .rc{background:var(--ash);color:var(--bone);border-top:2px solid var(--copper);padding:26px 28px 24px}
+  .rc-top{display:flex;align-items:center;gap:9px}
+  .rc-top .label{color:var(--copper);font-size:9.5px;letter-spacing:.22em}
+  .rc-tag{margin-left:auto;color:var(--muted);font-family:var(--sans);font-weight:600;font-size:9.5px;letter-spacing:.2em}
+  .rc-q{font-family:var(--serif);font-size:clamp(23px,2vw,28px);line-height:1.28;margin:20px 0 22px;color:var(--bone)}
+  .rc-src{border-top:1px solid var(--line-ink)}
+  .rc-src div{display:flex;align-items:baseline;gap:9px;padding:10px 0;border-bottom:1px solid var(--line-ink);font-family:var(--sans);font-size:12px;color:var(--body-ink);letter-spacing:.01em}
+  .rc-src .dot{position:relative;top:-1px}
+  .rc-foot{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--muted);line-height:1.45}
+
+  /* dark band */
+  .band{background:var(--ink);color:var(--bone)}
+  .band .kicker{color:var(--copper)}
+  .band .dot{background:var(--copper)}
+  .band h2 em{color:var(--copper)}
+
+  /* record */
+  .record{padding:104px 0 96px}
+  .sec-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:end}
+  h2{font-family:var(--sans);font-weight:700;font-size:clamp(32px,4.1vw,52px);line-height:1.02;letter-spacing:-.028em;margin-top:22px}
+  h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .sec-lede{font-size:18.5px;line-height:1.58;color:var(--body-ink);max-width:46ch}
+  .ledger{margin-top:64px;border-top:1px solid var(--line)}
+  .lrow{display:grid;grid-template-columns:330px 1fr auto;gap:36px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+  .lval{font-family:var(--sans);font-weight:700;font-size:clamp(30px,3.4vw,46px);line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+  .lval.sm{font-size:clamp(24px,2.6vw,34px)}
+  .lwhat{font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.35;letter-spacing:-.005em;color:var(--bone)}
+  .lwho{font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#C3B7AB;text-align:right;line-height:1.5}
+  .lwho span{display:block;color:var(--muted);letter-spacing:.06em;font-size:10px;margin-top:4px;text-transform:none;font-weight:400}
+
+  /* thesis */
+  .thesis{padding:104px 0;display:grid;grid-template-columns:1fr 1fr;gap:76px}
+  .thesis p{font-size:18.5px;line-height:1.6;color:var(--body);margin-top:22px;max-width:50ch}
+  .thesis p + p{margin-top:16px}
+  .rules{border-top:1px solid var(--line-bone)}
+  .rule{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:22px 0;border-bottom:1px solid var(--line-bone)}
+  .rule .n{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.12em;color:var(--copper-text);padding-top:5px}
+  .rule h3{font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:-.01em;line-height:1.3}
+  .rule p{font-size:15.5px;line-height:1.5;color:var(--body);margin:6px 0 0;max-width:38ch}
+
+  /* product */
+  .product{padding:0 0 104px}
+  .prod-top{border-top:1px solid var(--line-bone);padding-top:64px;display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:end}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:58px;border-top:1px solid var(--line-bone)}
+  .stage{padding:26px 30px 0 0}
+  .stage + .stage{border-left:1px solid var(--line-bone);padding-left:30px}
+  .stage .st::before{content:"";display:block;width:26px;height:2px;background:var(--copper);margin-bottom:13px}
+  .stage .st .label{color:var(--copper-text);letter-spacing:.22em}
+  .stage h3{font-family:var(--sans);font-weight:700;font-size:26px;letter-spacing:-.02em;margin:12px 0 18px}
+  .stage ul{list-style:none}
+  .stage li{font-size:15.5px;line-height:1.5;color:var(--body);padding:9px 0;border-top:1px solid var(--line-bone)}
+  .prod-foot{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line-bone);flex-wrap:wrap}
+  .prod-foot p{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--body)}
+
+  /* firm */
+  .firm{padding:100px 0}
+  .firm-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px}
+  .firm p{font-size:18px;line-height:1.6;color:var(--body-ink);margin-top:22px;max-width:46ch}
+  .firm .tlink{color:var(--bone);border-bottom-color:rgba(237,230,220,.32);display:inline-block;margin-top:26px}
+  .firm .tlink:hover{border-bottom-color:var(--copper)}
+  .svc{border-top:1px solid var(--line)}
+  .svc div{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .svc .n{font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.14em;color:var(--copper)}
+  .svc span{font-family:var(--sans);font-weight:500;font-size:15.5px;letter-spacing:-.005em;color:var(--bone)}
+  .firm .lockup-sm{display:flex;align-items:center;gap:10px;color:var(--bone);font-family:var(--sans);font-weight:700;font-size:19px;letter-spacing:-.02em}
+  .firm .lockup-sm .three{color:var(--copper)}
+  .firm .lockup-sm .sub{font-size:9px;letter-spacing:.3em;color:var(--warm);font-weight:600;margin-left:2px}
+
+  /* about */
+  .about{padding:104px 0}
+  .about-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:80px;align-items:start}
+  .about p{font-size:18px;line-height:1.62;color:var(--body);margin-top:22px;max-width:48ch}
+  .sig{font-family:var(--serif);font-style:italic;font-size:26px;margin-top:30px;color:var(--ink)}
+  .cred{margin-top:26px;font-family:var(--sans);font-weight:500;font-size:11px;line-height:1.7;letter-spacing:.06em;color:var(--warm-strong);text-transform:uppercase;max-width:46ch}
+  .tl{border-top:1px solid var(--line-bone)}
+  .tl div{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-bone);align-items:baseline}
+  .tl .y{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.1em;color:var(--copper-text)}
+  .tl .r{font-family:var(--sans);font-weight:600;font-size:14.5px;letter-spacing:-.005em;line-height:1.35}
+  .tl .r span{display:block;font-weight:400;font-size:12.5px;color:var(--warm-strong);margin-top:2px;letter-spacing:.01em}
+
+  /* close */
+  .close{padding:96px 0 84px}
+  .close h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.12;letter-spacing:-.015em;max-width:20ch}
+  .close h2 em{color:var(--copper);font-style:italic}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:64px;border-top:1px solid var(--line);padding-top:28px}
+  .cpath .label{color:var(--muted);letter-spacing:.22em}
+  .cpath h3{font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:-.015em;margin:10px 0 14px}
+  .cpath a{font-family:var(--sans);font-weight:600;font-size:15px;color:var(--bone);border-bottom:1px solid var(--line);padding-bottom:2px}
+  .cpath a:hover{border-bottom-color:var(--copper)}
+  .cpath .small{display:block;margin-top:10px;font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+  /* footer */
+  .foot{background:var(--ink);border-top:1px solid var(--line);color:var(--muted)}
+  .foot .wrap{display:flex;align-items:center;gap:24px;padding-top:30px;padding-bottom:34px;flex-wrap:wrap}
+  .foot svg{height:38px;width:auto;opacity:.95}
+  .foot .fam{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .foot .right{margin-left:auto;display:flex;align-items:center;gap:22px;font-family:var(--sans);font-size:11px;letter-spacing:.06em}
+  .foot a:hover{color:var(--bone)}
+
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:44px;align-items:start;padding:64px 0 72px}
+    .rc{max-width:520px}
+    .sec-head,.thesis,.prod-top,.firm-grid,.about-grid{grid-template-columns:1fr;gap:36px}
+    .stages{grid-template-columns:1fr}
+    .stage{padding:24px 0 0}
+    .stage + .stage{border-left:0;border-top:1px solid var(--line-bone);padding-left:0;padding-top:26px}
+    .lrow{grid-template-columns:1fr;gap:8px;padding:22px 0}
+    .lwho{text-align:left;margin-top:4px}
+    .contact{grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 22px}
+    .nav{display:none}
+    .mast .wrap{height:72px}
+    .brand svg{height:32px}
+    .record,.thesis,.about{padding:72px 0}
+    .firm{padding:72px 0}
+    .product{padding-bottom:72px}
+    .prod-top{padding-top:48px}
+    .close{padding:72px 0 60px}
+    .rail .wrap{height:32px}
+    .rail .label:last-child{display:none}
+    .foot .right{margin-left:0}
+    h1{font-size:38px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="rail">
+  <div class="wrap">
+    <span class="label">3Gingers Consulting &nbsp;·&nbsp; gember.io</span>
+    <a class="label" href="https://threegingers.net">Holland, Michigan &nbsp;·&nbsp; threegingers.net ↗</a>
+  </div>
+</div>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Gember, home"><svg class="lk" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -790 3764 1324"><g><path transform="translate(0,0)" d="M150 188Q115 188 84.0 173.5Q53 159 34.0 131.0Q15 103 15 64Q15 20 40.5 -6.5Q66 -33 98 -46Q75 -59 60.5 -80.0Q46 -101 46 -129Q46 -168 74.5 -192.5Q103 -217 140 -224Q103 -247 82.5 -282.5Q62 -318 62 -362Q62 -419 90.5 -458.0Q119 -497 172.5 -517.5Q226 -538 299 -538Q328 -538 353.5 -535.0Q379 -532 400 -525Q437 -547 450.5 -573.5Q464 -600 465 -616H594Q594 -579 580.5 -552.0Q567 -525 542.0 -507.5Q517 -490 482 -482Q508 -460 522.0 -429.0Q536 -398 536 -362Q536 -306 509.0 -266.5Q482 -227 432.5 -206.0Q383 -185 314 -185H234Q210 -185 198.0 -176.5Q186 -168 186 -152Q186 -139 196.5 -129.5Q207 -120 231 -120H450Q516 -120 555.5 -79.5Q595 -39 595 24Q595 72 570.0 109.0Q545 146 501.0 167.0Q457 188 400 188ZM208 95H393Q411 95 425.0 88.5Q439 82 447.0 70.5Q455 59 455 44Q455 18 439.0 5.0Q423 -8 399 -8H208Q184 -8 168.5 6.0Q153 20 153 43Q153 66 168.5 80.5Q184 95 208 95ZM299 -275Q348 -275 373.5 -297.5Q399 -320 399 -362Q399 -404 373.5 -426.5Q348 -449 299 -449Q251 -449 225.5 -426.5Q200 -404 200 -362Q200 -335 211.0 -315.0Q222 -295 244.0 -285.0Q266 -275 299 -275Z" fill="#17120F"/><path transform="translate(607,0)" d="M303 12Q216 12 157.0 -17.5Q98 -47 68.0 -108.0Q38 -169 38 -263Q38 -358 68.0 -418.5Q98 -479 156.5 -508.5Q215 -538 300 -538Q380 -538 435.0 -509.5Q490 -481 518.0 -421.5Q546 -362 546 -268V-232H179Q181 -186 193.5 -154.0Q206 -122 232.5 -106.5Q259 -91 303 -91Q327 -91 346.5 -97.0Q366 -103 380.0 -115.0Q394 -127 402.0 -145.0Q410 -163 410 -186H546Q546 -136 528.0 -99.0Q510 -62 478.0 -37.5Q446 -13 401.5 -0.5Q357 12 303 12ZM181 -320H403Q403 -350 395.5 -372.0Q388 -394 375.0 -408.0Q362 -422 343.5 -428.5Q325 -435 302 -435Q264 -435 238.5 -422.5Q213 -410 199.5 -384.5Q186 -359 181 -320Z" fill="#17120F"/><path transform="translate(1191,0)" d="M64 0V-526H179L190 -454H197Q214 -480 237.5 -499.0Q261 -518 290.5 -528.0Q320 -538 354 -538Q404 -538 440.5 -518.0Q477 -498 497 -454H504Q521 -480 545.0 -499.0Q569 -518 600.0 -528.0Q631 -538 666 -538Q716 -538 752.5 -520.0Q789 -502 810.0 -461.5Q831 -421 831 -357V0H692V-332Q692 -357 686.5 -374.5Q681 -392 671.0 -402.5Q661 -413 646.0 -418.0Q631 -423 614 -423Q586 -423 564.0 -408.0Q542 -393 529.5 -367.0Q517 -341 517 -307V0H378V-332Q378 -357 372.5 -374.5Q367 -392 357.0 -402.5Q347 -413 332.5 -418.0Q318 -423 300 -423Q273 -423 250.5 -408.0Q228 -393 215.5 -367.0Q203 -341 203 -307V0Z" fill="#17120F"/><path transform="translate(2082,0)" d="M358 12Q307 12 264.5 -8.5Q222 -29 196 -71H189L178 0H64V-723H203V-468H209Q225 -491 248.0 -507.0Q271 -523 300.0 -530.5Q329 -538 363 -538Q425 -538 471.5 -509.0Q518 -480 544.0 -419.5Q570 -359 570 -264Q570 -169 544.5 -108.0Q519 -47 471.5 -17.5Q424 12 358 12ZM315 -102Q357 -102 381.5 -118.5Q406 -135 417.0 -168.0Q428 -201 428 -251V-274Q428 -324 417.0 -357.5Q406 -391 381.5 -407.5Q357 -424 315 -424Q285 -424 264.0 -413.5Q243 -403 229.5 -383.5Q216 -364 209.0 -335.0Q202 -306 202 -271V-253Q202 -206 214.0 -172.0Q226 -138 251.0 -120.0Q276 -102 315 -102Z" fill="#17120F"/><path transform="translate(2690,0)" d="M303 12Q216 12 157.0 -17.5Q98 -47 68.0 -108.0Q38 -169 38 -263Q38 -358 68.0 -418.5Q98 -479 156.5 -508.5Q215 -538 300 -538Q380 -538 435.0 -509.5Q490 -481 518.0 -421.5Q546 -362 546 -268V-232H179Q181 -186 193.5 -154.0Q206 -122 232.5 -106.5Q259 -91 303 -91Q327 -91 346.5 -97.0Q366 -103 380.0 -115.0Q394 -127 402.0 -145.0Q410 -163 410 -186H546Q546 -136 528.0 -99.0Q510 -62 478.0 -37.5Q446 -13 401.5 -0.5Q357 12 303 12ZM181 -320H403Q403 -350 395.5 -372.0Q388 -394 375.0 -408.0Q362 -422 343.5 -428.5Q325 -435 302 -435Q264 -435 238.5 -422.5Q213 -410 199.5 -384.5Q186 -359 181 -320Z" fill="#17120F"/><path transform="translate(3274,0)" d="M64 0V-526H179L190 -444H197Q207 -470 223.0 -491.5Q239 -513 263.0 -526.0Q287 -539 319 -539Q336 -539 350.0 -535.5Q364 -532 371 -529V-403H328Q297 -403 273.5 -394.5Q250 -386 234.0 -368.0Q218 -350 210.5 -324.0Q203 -298 203 -263V0Z" fill="#17120F"/><circle cx="299" cy="-362" r="56" fill="#E2703A"/></g><g transform="translate(0,499) scale(0.18798)"><path transform="translate(0,0)" d="M388 12Q229 12 141.0 -73.5Q53 -159 53 -343Q53 -464 94.5 -542.5Q136 -621 214.5 -659.5Q293 -698 403 -698Q469 -698 527.0 -683.0Q585 -668 629.5 -637.5Q674 -607 699.0 -561.0Q724 -515 724 -452H590Q590 -485 575.5 -510.5Q561 -536 535.5 -553.5Q510 -571 477.0 -579.5Q444 -588 407 -588Q352 -588 310.5 -573.5Q269 -559 241.5 -529.5Q214 -500 200.5 -456.0Q187 -412 187 -353V-332Q187 -251 210.0 -199.0Q233 -147 279.5 -122.5Q326 -98 395 -98Q454 -98 498.5 -116.0Q543 -134 568.5 -168.5Q594 -203 594 -253V-260H375V-368H724V0H631L620 -76Q590 -46 556.0 -26.5Q522 -7 481.0 2.5Q440 12 388 12Z" fill="#8A7E74"/><path transform="translate(899,0)" d="M76 0V-686H611V-575H206V-406H567V-295H206V-111H617V0Z" fill="#8A7E74"/><path transform="translate(1676,0)" d="M76 0V-686H281L389 -304Q395 -284 401.0 -259.0Q407 -234 412.5 -211.0Q418 -188 421 -171H429Q431 -186 435.0 -208.0Q439 -230 444.5 -255.5Q450 -281 457 -305L565 -686H768V0H638V-347Q638 -393 639.0 -439.0Q640 -485 641.5 -518.0Q643 -551 643 -557H635Q633 -548 625.0 -518.0Q617 -488 608.0 -453.0Q599 -418 592 -393L479 0H359L246 -392Q240 -413 232.5 -442.5Q225 -472 217.5 -503.0Q210 -534 204 -557H196Q197 -530 198.0 -492.5Q199 -455 200.0 -416.5Q201 -378 201 -347V0Z" fill="#8A7E74"/><path transform="translate(2625,0)" d="M76 0V-686H450Q505 -686 548.5 -665.0Q592 -644 617.0 -606.0Q642 -568 642 -517Q642 -478 627.0 -446.0Q612 -414 586.5 -392.5Q561 -371 529 -360V-356Q567 -348 597.0 -325.5Q627 -303 644.0 -268.5Q661 -234 661 -189Q661 -125 632.5 -83.0Q604 -41 556.5 -20.5Q509 0 450 0ZM206 -111H433Q474 -111 500.5 -133.5Q527 -156 527 -204Q527 -232 516.0 -253.0Q505 -274 482.5 -285.5Q460 -297 425 -297H206ZM206 -406H416Q446 -406 466.5 -417.0Q487 -428 497.5 -447.0Q508 -466 508 -489Q508 -533 484.5 -554.0Q461 -575 423 -575H206Z" fill="#8A7E74"/><path transform="translate(3436,0)" d="M76 0V-686H611V-575H206V-406H567V-295H206V-111H617V0Z" fill="#8A7E74"/><path transform="translate(4213,0)" d="M76 0V-686H437Q513 -686 563.0 -660.0Q613 -634 638.0 -586.0Q663 -538 663 -473Q663 -406 633.0 -354.5Q603 -303 545 -277L687 0H545L419 -255H206V0ZM206 -364H427Q477 -364 504.0 -393.0Q531 -422 531 -473Q531 -506 519.0 -528.5Q507 -551 484.0 -563.0Q461 -575 427 -575H206Z" fill="#8A7E74"/><path transform="translate(5035,0)" d="M86 0V-128H213V0Z" fill="#8A7E74"/><path transform="translate(5440,0)" d="M76 0V-686H206V0Z" fill="#8A7E74"/><path transform="translate(5827,0)" d="M391 12Q284 12 206.0 -26.5Q128 -65 86.5 -144.0Q45 -223 45 -343Q45 -464 86.5 -542.5Q128 -621 206.0 -659.5Q284 -698 391 -698Q499 -698 576.5 -659.5Q654 -621 695.5 -542.5Q737 -464 737 -343Q737 -223 695.5 -144.0Q654 -65 576.5 -26.5Q499 12 391 12ZM391 -98Q443 -98 482.5 -113.0Q522 -128 549.0 -157.5Q576 -187 590.0 -230.5Q604 -274 604 -331V-353Q604 -411 590.0 -455.0Q576 -499 549.0 -528.5Q522 -558 482.5 -573.0Q443 -588 391 -588Q339 -588 299.5 -573.0Q260 -558 233.0 -528.5Q206 -499 192.5 -455.0Q179 -411 179 -353V-331Q179 -274 192.5 -230.5Q206 -187 233.0 -157.5Q260 -128 299.5 -113.0Q339 -98 391 -98Z" fill="#8A7E74"/></g></svg></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#product">Product</a>
+      <a href="#record">The record</a>
+      <a href="#firm">3Gingers</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="pill" href="mailto:stamkj@gmail.com?subject=Gember">Ask Gember <span class="pt"></span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div>
+      <div class="kicker label"><span class="dot"></span>CRM and PSA for professional services</div>
+      <h1><span class="l">Win the work.</span><span class="l">Run the work.</span><span class="l">Know the <em>numbers</em>.</span></h1>
+      <p class="lede">Gember is the CRM and PSA built by an operator who spent twenty years running services P&amp;Ls. Scope, time, margin and the record sit in one system, and every answer shows where the number came from.</p>
+      <div class="actions">
+        <a class="pill" href="mailto:stamkj@gmail.com?subject=Gember">Talk to 3Gingers</a>
+        <a class="tlink" href="#record">See the record</a>
+      </div>
+      <div class="hero-meta"><span class="dot"></span>Built by 3Gingers Consulting</div>
+    </div>
+
+    <aside class="rc" aria-label="Example of a Gember answer">
+      <div class="rc-top"><span class="label">Ask Gember</span><span class="rc-tag">Example</span></div>
+      <p class="rc-q">Two renewals slip in March.</p>
+      <div class="rc-src">
+        <div><span class="dot"></span>Renewal · Northwind · 18 Mar</div>
+        <div><span class="dot"></span>Time entry · 412 hours unposted</div>
+        <div><span class="dot"></span>SOW · change order unsigned</div>
+      </div>
+      <p class="rc-foot">Every answer cites the record it came from.</p>
+    </aside>
+  </section>
+
+  <section class="band record" id="record">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker label"><span class="dot"></span>01 · The record</div>
+          <h2>The record behind the product.</h2>
+        </div>
+        <p class="sec-lede">Gember was not written from a product brief. It came out of the numbers below, and out of the systems that produced them.</p>
+      </div>
+
+      <div class="ledger">
+        <div class="lrow"><div class="lval">$65M</div><div class="lwhat">Professional services P&amp;L owned</div><div class="lwho">C1 (ConvergeOne)<span>100+ people, North America and India</span></div></div>
+        <div class="lrow"><div class="lval">10%+</div><div class="lwhat">Gross margin improvement, year over year</div><div class="lwho">C1 (ConvergeOne)<span>Governance, SOW discipline, pricing</span></div></div>
+        <div class="lrow"><div class="lval">115%</div><div class="lwhat">Fixed-fee delivery efficiency, sustained four years</div><div class="lwho">Presidio<span>Regional P&amp;L, North Central</span></div></div>
+        <div class="lrow"><div class="lval sm">$6M → $16M</div><div class="lwhat">Services revenue in two years</div><div class="lwho">Data Strategy<span>167% growth, expenses down 15%</span></div></div>
+        <div class="lrow"><div class="lval">250%</div><div class="lwhat">Services growth over five years, from zero</div><div class="lwho">Eastern Computer Exchange<span>Practice built from the ground up</span></div></div>
+        <div class="lrow"><div class="lval sm">48h → 4h</div><div class="lwhat">Proposal and scoping turnaround</div><div class="lwho">Data Strategy<span>Productized delivery solutions</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="thesis wrap">
+    <div>
+      <div class="kicker label"><span class="dot"></span>02 · Why it exists</div>
+      <h2>Services businesses run on memory. Memory does not <em>reconcile</em>.</h2>
+      <p>Scope drifts in email. Time lands a week late. Margin is discovered at close, after the signature. The record exists, but it is split across a PSA, a CRM, a spreadsheet and someone's inbox.</p>
+      <p>Gember puts it back in one place, and makes the system show its work. No number without its record. No adjective without its number.</p>
+    </div>
+    <div class="rules">
+      <div class="rule"><div class="n">01</div><div><h3>Scope before signature</h3><p>No SOW without delivery review. No exception without a number.</p></div></div>
+      <div class="rule"><div class="n">02</div><div><h3>Numbers before opinions</h3><p>Revenue, margin, utilization, backlog. The adjective can wait.</p></div></div>
+      <div class="rule"><div class="n">03</div><div><h3>Enterprise quality first</h3><p>Build the tier for the hardest client, then simplify for the rest.</p></div></div>
+      <div class="rule"><div class="n">04</div><div><h3>Accountability infrastructure</h3><p>Commission, reviews and post-mortems tied to delivered margin.</p></div></div>
+    </div>
+  </section>
+
+  <section class="product wrap" id="product">
+    <div class="prod-top">
+      <div>
+        <div class="kicker label"><span class="dot"></span>03 · The product</div>
+        <h2>One system, from pipeline to <em>P&amp;L</em>.</h2>
+      </div>
+      <p class="sec-lede">Three stages of the same business, on the same record. Gember is the system of account, not another dashboard to reconcile.</p>
+    </div>
+
+    <div class="stages">
+      <div class="stage">
+        <div class="st"><span class="label">Win</span></div>
+        <h3>Pipeline and price.</h3>
+        <ul>
+          <li>Pipeline and forecast by practice</li>
+          <li>SOW scoping and pricing, T&amp;M and fixed fee</li>
+          <li>Rate cards and proposal review</li>
+          <li>Delivery assumptions before signature</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="st"><span class="label">Run</span></div>
+        <h3>Delivery and time.</h3>
+        <ul>
+          <li>Delivery governance and change control</li>
+          <li>Time, utilization and bench</li>
+          <li>Capacity from the project backlog</li>
+          <li>Partner and subcontractor performance</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="st"><span class="label">Know</span></div>
+        <h3>Margin and record.</h3>
+        <ul>
+          <li>Margin by project, practice and client</li>
+          <li>Portfolio and budget rollups</li>
+          <li>Answers with citations and confidence</li>
+          <li>The record, not a summary of it</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prod-foot">
+      <p>Gember is the product. 3Gingers Consulting is the practice that installs it.</p>
+      <a class="tlink" href="#firm">How 3Gingers works</a>
+    </div>
+  </section>
+
+  <section class="band firm" id="firm">
+    <div class="wrap">
+      <div class="firm-grid">
+        <div>
+          <div class="lockup-sm"><span class="three">3</span>Gingers<span class="sub">CONSULTING</span></div>
+          <div class="kicker label" style="margin-top:26px"><span class="dot"></span>04 · The firm</div>
+          <h2>The tool came out of <em>the work</em>.</h2>
+          <p>3Gingers Consulting runs the engagements Gember was built to support: fractional services leadership, delivery governance, and the operating model underneath. Same operator. Same numbers. No theatre.</p>
+          <a class="tlink" href="https://threegingers.net">threegingers.net ↗</a>
+        </div>
+        <div class="svc">
+          <div><span class="n">01</span><span>Fractional PS leadership</span></div>
+          <div><span class="n">02</span><span>AI-enabled delivery operations</span></div>
+          <div><span class="n">03</span><span>Delivery governance and fixed-fee economics</span></div>
+          <div><span class="n">04</span><span>Offer, rate card and SOW development</span></div>
+          <div><span class="n">05</span><span>M&amp;A and post-merger PSA integration</span></div>
+          <div><span class="n">06</span><span>Partner and subcontractor ecosystems</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about wrap" id="about">
+    <div class="about-grid">
+      <div>
+        <div class="kicker label"><span class="dot"></span>05 · The operator</div>
+        <h2>Built by Kris Stam.</h2>
+        <p>Twenty years building delivery organizations, fifteen of them owning the P&amp;L. Kris has run professional services at C1 (ConvergeOne), Presidio, WWT, Data Strategy and Eastern Computer Exchange, and now leads AI service delivery at Vetted Portal.</p>
+        <p>Gember is the operating system he kept wishing he had: scope, time, margin and the record, in one place.</p>
+        <div class="sig">Kris Stam</div>
+        <div class="cred">B.S. Business, IT Management, Western Governors University · IBM Generative AI for Executives · ITIL Foundations</div>
+      </div>
+      <div class="tl" aria-label="Career">
+        <div><div class="y">2026</div><div class="r">3Gingers Consulting<span>Founder</span></div></div>
+        <div><div class="y">2026</div><div class="r">Vetted Portal<span>VP, AI Service Delivery</span></div></div>
+        <div><div class="y">2025</div><div class="r">C1 (ConvergeOne)<span>VP, Professional Services</span></div></div>
+        <div><div class="y">2021</div><div class="r">Presidio<span>Director, Professional Services</span></div></div>
+        <div><div class="y">2018</div><div class="r">WWT<span>Services Technical Product Manager</span></div></div>
+        <div><div class="y">2015</div><div class="r">Data Strategy<span>Director of Professional Services</span></div></div>
+        <div><div class="y">2010</div><div class="r">Eastern Computer Exchange<span>Managing Director, Professional Services</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band close">
+    <div class="wrap">
+      <h2>If the work needs running, start with <em>the record</em>.</h2>
+      <div class="contact">
+        <div class="cpath">
+          <div class="label">Run the work</div>
+          <h3>Gember</h3>
+          <a href="mailto:stamkj@gmail.com?subject=Gember">stamkj@gmail.com</a>
+          <span class="small">Product questions, walkthroughs, pilot scope.</span>
+        </div>
+        <div class="cpath">
+          <div class="label">Fix the work</div>
+          <h3>3Gingers Consulting</h3>
+          <a href="https://threegingers.net">threegingers.net ↗</a>
+          <span class="small">Fractional leadership and delivery governance.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <svg class="lk" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -790 3764 1324"><g><path transform="translate(0,0)" d="M150 188Q115 188 84.0 173.5Q53 159 34.0 131.0Q15 103 15 64Q15 20 40.5 -6.5Q66 -33 98 -46Q75 -59 60.5 -80.0Q46 -101 46 -129Q46 -168 74.5 -192.5Q103 -217 140 -224Q103 -247 82.5 -282.5Q62 -318 62 -362Q62 -419 90.5 -458.0Q119 -497 172.5 -517.5Q226 -538 299 -538Q328 -538 353.5 -535.0Q379 -532 400 -525Q437 -547 450.5 -573.5Q464 -600 465 -616H594Q594 -579 580.5 -552.0Q567 -525 542.0 -507.5Q517 -490 482 -482Q508 -460 522.0 -429.0Q536 -398 536 -362Q536 -306 509.0 -266.5Q482 -227 432.5 -206.0Q383 -185 314 -185H234Q210 -185 198.0 -176.5Q186 -168 186 -152Q186 -139 196.5 -129.5Q207 -120 231 -120H450Q516 -120 555.5 -79.5Q595 -39 595 24Q595 72 570.0 109.0Q545 146 501.0 167.0Q457 188 400 188ZM208 95H393Q411 95 425.0 88.5Q439 82 447.0 70.5Q455 59 455 44Q455 18 439.0 5.0Q423 -8 399 -8H208Q184 -8 168.5 6.0Q153 20 153 43Q153 66 168.5 80.5Q184 95 208 95ZM299 -275Q348 -275 373.5 -297.5Q399 -320 399 -362Q399 -404 373.5 -426.5Q348 -449 299 -449Q251 -449 225.5 -426.5Q200 -404 200 -362Q200 -335 211.0 -315.0Q222 -295 244.0 -285.0Q266 -275 299 -275Z" fill="#EDE6DC"/><path transform="translate(607,0)" d="M303 12Q216 12 157.0 -17.5Q98 -47 68.0 -108.0Q38 -169 38 -263Q38 -358 68.0 -418.5Q98 -479 156.5 -508.5Q215 -538 300 -538Q380 -538 435.0 -509.5Q490 -481 518.0 -421.5Q546 -362 546 -268V-232H179Q181 -186 193.5 -154.0Q206 -122 232.5 -106.5Q259 -91 303 -91Q327 -91 346.5 -97.0Q366 -103 380.0 -115.0Q394 -127 402.0 -145.0Q410 -163 410 -186H546Q546 -136 528.0 -99.0Q510 -62 478.0 -37.5Q446 -13 401.5 -0.5Q357 12 303 12ZM181 -320H403Q403 -350 395.5 -372.0Q388 -394 375.0 -408.0Q362 -422 343.5 -428.5Q325 -435 302 -435Q264 -435 238.5 -422.5Q213 -410 199.5 -384.5Q186 -359 181 -320Z" fill="#EDE6DC"/><path transform="translate(1191,0)" d="M64 0V-526H179L190 -454H197Q214 -480 237.5 -499.0Q261 -518 290.5 -528.0Q320 -538 354 -538Q404 -538 440.5 -518.0Q477 -498 497 -454H504Q521 -480 545.0 -499.0Q569 -518 600.0 -528.0Q631 -538 666 -538Q716 -538 752.5 -520.0Q789 -502 810.0 -461.5Q831 -421 831 -357V0H692V-332Q692 -357 686.5 -374.5Q681 -392 671.0 -402.5Q661 -413 646.0 -418.0Q631 -423 614 -423Q586 -423 564.0 -408.0Q542 -393 529.5 -367.0Q517 -341 517 -307V0H378V-332Q378 -357 372.5 -374.5Q367 -392 357.0 -402.5Q347 -413 332.5 -418.0Q318 -423 300 -423Q273 -423 250.5 -408.0Q228 -393 215.5 -367.0Q203 -341 203 -307V0Z" fill="#EDE6DC"/><path transform="translate(2082,0)" d="M358 12Q307 12 264.5 -8.5Q222 -29 196 -71H189L178 0H64V-723H203V-468H209Q225 -491 248.0 -507.0Q271 -523 300.0 -530.5Q329 -538 363 -538Q425 -538 471.5 -509.0Q518 -480 544.0 -419.5Q570 -359 570 -264Q570 -169 544.5 -108.0Q519 -47 471.5 -17.5Q424 12 358 12ZM315 -102Q357 -102 381.5 -118.5Q406 -135 417.0 -168.0Q428 -201 428 -251V-274Q428 -324 417.0 -357.5Q406 -391 381.5 -407.5Q357 -424 315 -424Q285 -424 264.0 -413.5Q243 -403 229.5 -383.5Q216 -364 209.0 -335.0Q202 -306 202 -271V-253Q202 -206 214.0 -172.0Q226 -138 251.0 -120.0Q276 -102 315 -102Z" fill="#EDE6DC"/><path transform="translate(2690,0)" d="M303 12Q216 12 157.0 -17.5Q98 -47 68.0 -108.0Q38 -169 38 -263Q38 -358 68.0 -418.5Q98 -479 156.5 -508.5Q215 -538 300 -538Q380 -538 435.0 -509.5Q490 -481 518.0 -421.5Q546 -362 546 -268V-232H179Q181 -186 193.5 -154.0Q206 -122 232.5 -106.5Q259 -91 303 -91Q327 -91 346.5 -97.0Q366 -103 380.0 -115.0Q394 -127 402.0 -145.0Q410 -163 410 -186H546Q546 -136 528.0 -99.0Q510 -62 478.0 -37.5Q446 -13 401.5 -0.5Q357 12 303 12ZM181 -320H403Q403 -350 395.5 -372.0Q388 -394 375.0 -408.0Q362 -422 343.5 -428.5Q325 -435 302 -435Q264 -435 238.5 -422.5Q213 -410 199.5 -384.5Q186 -359 181 -320Z" fill="#EDE6DC"/><path transform="translate(3274,0)" d="M64 0V-526H179L190 -444H197Q207 -470 223.0 -491.5Q239 -513 263.0 -526.0Q287 -539 319 -539Q336 -539 350.0 -535.5Q364 -532 371 -529V-403H328Q297 -403 273.5 -394.5Q250 -386 234.0 -368.0Q218 -350 210.5 -324.0Q203 -298 203 -263V0Z" fill="#EDE6DC"/><circle cx="299" cy="-362" r="56" fill="#E2703A"/></g><g transform="translate(0,499) scale(0.18798)"><path transform="translate(0,0)" d="M388 12Q229 12 141.0 -73.5Q53 -159 53 -343Q53 -464 94.5 -542.5Q136 -621 214.5 -659.5Q293 -698 403 -698Q469 -698 527.0 -683.0Q585 -668 629.5 -637.5Q674 -607 699.0 -561.0Q724 -515 724 -452H590Q590 -485 575.5 -510.5Q561 -536 535.5 -553.5Q510 -571 477.0 -579.5Q444 -588 407 -588Q352 -588 310.5 -573.5Q269 -559 241.5 -529.5Q214 -500 200.5 -456.0Q187 -412 187 -353V-332Q187 -251 210.0 -199.0Q233 -147 279.5 -122.5Q326 -98 395 -98Q454 -98 498.5 -116.0Q543 -134 568.5 -168.5Q594 -203 594 -253V-260H375V-368H724V0H631L620 -76Q590 -46 556.0 -26.5Q522 -7 481.0 2.5Q440 12 388 12Z" fill="#A89C91"/><path transform="translate(899,0)" d="M76 0V-686H611V-575H206V-406H567V-295H206V-111H617V0Z" fill="#A89C91"/><path transform="translate(1676,0)" d="M76 0V-686H281L389 -304Q395 -284 401.0 -259.0Q407 -234 412.5 -211.0Q418 -188 421 -171H429Q431 -186 435.0 -208.0Q439 -230 444.5 -255.5Q450 -281 457 -305L565 -686H768V0H638V-347Q638 -393 639.0 -439.0Q640 -485 641.5 -518.0Q643 -551 643 -557H635Q633 -548 625.0 -518.0Q617 -488 608.0 -453.0Q599 -418 592 -393L479 0H359L246 -392Q240 -413 232.5 -442.5Q225 -472 217.5 -503.0Q210 -534 204 -557H196Q197 -530 198.0 -492.5Q199 -455 200.0 -416.5Q201 -378 201 -347V0Z" fill="#A89C91"/><path transform="translate(2625,0)" d="M76 0V-686H450Q505 -686 548.5 -665.0Q592 -644 617.0 -606.0Q642 -568 642 -517Q642 -478 627.0 -446.0Q612 -414 586.5 -392.5Q561 -371 529 -360V-356Q567 -348 597.0 -325.5Q627 -303 644.0 -268.5Q661 -234 661 -189Q661 -125 632.5 -83.0Q604 -41 556.5 -20.5Q509 0 450 0ZM206 -111H433Q474 -111 500.5 -133.5Q527 -156 527 -204Q527 -232 516.0 -253.0Q505 -274 482.5 -285.5Q460 -297 425 -297H206ZM206 -406H416Q446 -406 466.5 -417.0Q487 -428 497.5 -447.0Q508 -466 508 -489Q508 -533 484.5 -554.0Q461 -575 423 -575H206Z" fill="#A89C91"/><path transform="translate(3436,0)" d="M76 0V-686H611V-575H206V-406H567V-295H206V-111H617V0Z" fill="#A89C91"/><path transform="translate(4213,0)" d="M76 0V-686H437Q513 -686 563.0 -660.0Q613 -634 638.0 -586.0Q663 -538 663 -473Q663 -406 633.0 -354.5Q603 -303 545 -277L687 0H545L419 -255H206V0ZM206 -364H427Q477 -364 504.0 -393.0Q531 -422 531 -473Q531 -506 519.0 -528.5Q507 -551 484.0 -563.0Q461 -575 427 -575H206Z" fill="#A89C91"/><path transform="translate(5035,0)" d="M86 0V-128H213V0Z" fill="#A89C91"/><path transform="translate(5440,0)" d="M76 0V-686H206V0Z" fill="#A89C91"/><path transform="translate(5827,0)" d="M391 12Q284 12 206.0 -26.5Q128 -65 86.5 -144.0Q45 -223 45 -343Q45 -464 86.5 -542.5Q128 -621 206.0 -659.5Q284 -698 391 -698Q499 -698 576.5 -659.5Q654 -621 695.5 -542.5Q737 -464 737 -343Q737 -223 695.5 -144.0Q654 -65 576.5 -26.5Q499 12 391 12ZM391 -98Q443 -98 482.5 -113.0Q522 -128 549.0 -157.5Q576 -187 590.0 -230.5Q604 -274 604 -331V-353Q604 -411 590.0 -455.0Q576 -499 549.0 -528.5Q522 -558 482.5 -573.0Q443 -588 391 -588Q339 -588 299.5 -573.0Q260 -558 233.0 -528.5Q206 -499 192.5 -455.0Q179 -411 179 -353V-331Q179 -274 192.5 -230.5Q206 -187 233.0 -157.5Q260 -128 299.5 -113.0Q339 -98 391 -98Z" fill="#A89C91"/></g></svg>
+    <span class="fam">3Gingers Consulting · gember.io</span>
+    <span class="right">
+      <a href="https://threegingers.net/privacy.html">Privacy</a>
+      <a href="mailto:stamkj@gmail.com">Contact</a>
+      <span>© 2026 3Gingers Consulting</span>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
