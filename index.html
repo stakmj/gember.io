@@ -83,7 +83,7 @@ a.cite:hover{text-decoration:underline;text-underline-offset:3px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:center;padding-top:72px;padding-bottom:104px}
 .hero h1{font:700 clamp(30px,2.8vw,40px)/1.12 var(--sans);letter-spacing:-.018em;max-width:20ch;text-wrap:balance}
 .setup{margin-top:44px;font:400 19px/1.5 var(--sans);color:var(--muted-ink);max-width:36ch}
-.quote{margin-top:16px;font:400 clamp(42px,4.5vw,66px)/1.04 var(--serif);letter-spacing:-.012em;text-indent:-.38em;text-wrap:balance}
+.quote{margin-top:16px;font:400 clamp(32px,3.1vw,46px)/1.1 var(--serif);letter-spacing:-.01em;text-indent:-.38em;text-wrap:balance}
 .after{margin-top:28px;font-size:19px;line-height:1.6;max-width:42ch}
 .claim{margin-top:24px;padding-top:20px;border-top:1px solid var(--line-ink);font:600 20px/1.4 var(--sans);letter-spacing:-.005em;max-width:32ch;text-wrap:balance}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px}
@@ -106,19 +106,20 @@ a.cite:hover{text-decoration:underline;text-underline-offset:3px}
 .on-ink .ex figcaption{color:var(--muted-ink)}
 .ex figcaption .cite{margin-right:4px}
 .full{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.nw{white-space:nowrap}
 
-/* the hero source bar: sits beside the "What is driving it" paragraph (42.7% to 60.4% of the image height) */
+/* the hero source bar: sits beside the two quoted lines in the SPL-0014 row (83.1% to 89.3% of the image height) */
 .src-bar{position:absolute;left:-22px;width:3px;background:var(--copper);transform-origin:top;
-  top:calc(var(--cw) / var(--ar) * (0.42 - var(--y0)));height:calc(var(--cw) / var(--ar) * 0.19);
+  top:calc(var(--cw) / var(--ar) * (0.831 - var(--y0)));height:calc(var(--cw) / var(--ar) * 0.062);
   animation:draw .7s cubic-bezier(.2,.7,.2,1) .45s both}
 @keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.src-bar{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
 
-/* hero: the whole answer when there's room, else a 640px canvas clipped on the right; on phones, Scope line to "no recorded cause behind it" */
-.ex-ask{--ar:1.4906}
+/* hero: question to the SPL-0014 row when there's room, else a 640px canvas clipped on the right; on phones, the Driver column from the table header to the SPL-0014 row */
+.ex-ask{--ar:1.262}
 .ex-ask .ex-stage>*{--cw:100cqw;--y0:0;--y1:1}
 @container (max-width:599px){ .ex-ask .ex-stage>*{--cw:max(640px,100cqw)} }
-@container (max-width:459px){ .ex-ask .ex-stage>*{--y0:.195;--y1:.635} }
+@container (max-width:459px){ .ex-ask .ex-stage>*{--x0:.325;--y0:.393;--y1:.995} }
 
 /* Win: the deal header with its stat cards, then the Line items panel at 1.1 scale */
 .ex-deal{--ar:2.0828}
@@ -147,9 +148,9 @@ a.cite:hover{text-decoration:underline;text-underline-offset:3px}
 @container (max-width:599px){ .ex-approvals .frame{--x0:.638;--y0:.565;--y1:.95} }
 
 /* Know: the margin table without the Last 30 days column; on phones, margin to date through forecast margin */
-.ex-margin{--ar:1.6743}
-.ex-margin .frame{--x0:.037;--x1:.797;--y0:.27;--y1:.822;--fw:min(100cqw,1000px)}
-@container (max-width:599px){ .ex-margin .frame{--x0:.452;--y0:.29;--y1:.625} }
+.ex-margin{--ar:1.5503}
+.ex-margin .frame{--x0:.037;--x1:.812;--y0:.324;--y1:.835;--fw:min(100cqw,1000px)}
+@container (max-width:599px){ .ex-margin .frame{--x0:.49;--y0:.343;--y1:.653} }
 
 /* the engagement sheet */
 .sheet{padding-top:112px}
@@ -230,7 +231,7 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
 @media (max-width:899px){
   :root{--pad:24px}
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
-  .quote{max-width:16ch}
+  .quote{max-width:24ch}
   .hero .ex{margin-top:56px;max-width:790px}
   .src-bar{left:-14px}
   .cols{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -248,7 +249,7 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
   .hero .wrap{padding-top:40px;padding-bottom:72px}
   .hero h1{font-size:27px}
   .setup{margin-top:32px;font-size:17px}
-  .quote{font-size:42px;text-indent:0}
+  .quote{font-size:30px;text-indent:0}
   .after{font-size:17px}
   .claim{font-size:19px}
   .actions .btn{width:100%}
@@ -320,8 +321,8 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
       <div class="hero-copy">
         <h1 id="h1">Gember is the CRM and PSA for professional services firms.</h1>
         <p class="setup">Asked which projects were at risk and why, Gember answered from the record:</p>
-        <blockquote class="quote" cite="#fig-chat"><p>“What is driving it: the records do not&nbsp;say.”</p></blockquote>
-        <p class="after">It scoped the answer to 9 projects, named the three flagged At-risk, IP-001 Intake Portal among them, and found no open RAID items or change requests behind them. <a class="cite" href="#fig-chat" aria-label="All visible, Chat: screenshot of the chat answer">[All visible, Chat]</a></p>
+        <blockquote class="quote" cite="#fig-chat"><p>“Hours ahead of progress: about 400 of 900 sold hours logged for 24 of 113 points&nbsp;Done.”</p></blockquote>
+        <p class="after">That’s SPL-0014 Contact Center Modernization. The same answer scoped itself to 19 projects, named six <span class="nw">At-risk</span> and one Blocked with the record behind each, and flagged five where the customer still sees <span class="nw">On-track</span>. Where the record ran out, it said so: “The record does not say whether that milestone slipped.” <a class="cite" href="#fig-chat" aria-label="All visible, Chat: screenshot of the chat answer">[All visible, Chat]</a></p>
         <p class="claim">Gember shows its work. Every answer states its scope and cites its records, and when the record can’t support an answer, it says so.</p>
         <div class="actions">
           <a class="btn" href="mailto:stamkj@gmail.com?subject=Gember%20walkthrough">Book a walkthrough</a>
@@ -331,11 +332,11 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
       <figure class="ex ex-ask" id="fig-chat">
         <div class="ex-stage">
           <div class="frame">
-            <div class="canvas"><img src="assets/product/psa-ask-detail.webp" width="790" height="530" fetchpriority="high" alt="Gember PSA chat. The question: Which projects are at risk right now, and what is driving it? Cite the records. The answer states its scope, all visible projects with 9 in scope, names three projects with internal health At-risk, then says: What is driving it: the records do not say. There are no open RAID items and no open change requests, and it flags that health was never set."></div>
+            <div class="canvas"><img src="assets/product/psa-ask-detail.webp" width="790" height="626" fetchpriority="high" alt="Gember PSA chat. The question: Which projects are at risk right now, and what is driving it? Cite the records. The answer states its scope, all visible customer projects with 19 in scope, then says six projects are internally at-risk and one is blocked, and the other 12 are internally on-track. A table gives each project's internal health with the date it was set, the driver from the record, and customer-reported health. SPL-0010 SD-WAN Branch Rollout is Blocked: carrier circuits for 9 branches have no confirmed install dates (D-001); the customer sees At-risk. IP-001 Intake Portal is At-risk: UAT tester list not started and customer availability for UAT unconfirmed (R-001), with a branding decision also open (I-001); the customer sees On-track. SPL-0014 Contact Center Modernization is At-risk: hours ahead of progress, about 400 of 900 sold hours logged for 24 of 113 points Done, with telephony vendor integration (R-001) the largest open item and draft CR-001 re-baselining the last two Sprints; the customer sees On-track."></div>
           </div>
           <span class="src-bar" aria-hidden="true"></span>
         </div>
-        <figcaption><span class="cite">[All visible, Chat]</span> Gember PSA, demo workspace. A real answer against invented seed data. <a class="full" href="assets/product/psa-ask.webp">Full screenshot<span class="vh"> of the chat answer</span></a></figcaption>
+        <figcaption><span class="cite">[All visible, Chat]</span> Gember PSA, demo workspace. A real answer against an invented sample portfolio of 19 projects. <a class="full" href="assets/product/psa-ask.webp">Full screenshot<span class="vh"> of the whole chat answer</span></a></figcaption>
       </figure>
     </div>
   </section>
@@ -468,10 +469,10 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
       <section class="stage grid" id="know" aria-labelledby="h-know">
         <div class="stage-mark" aria-hidden="true"><span class="n">5</span><span class="t">Know</span></div>
         <div class="body">
-          <h2 id="h-know"><span class="vh">Know: </span>Margin reads Unknown until the record can support it.</h2>
+          <h2 id="h-know"><span class="vh">Know: </span>Margin below your line is flagged mid-project.</h2>
           <div class="cols">
             <div class="prose">
-              <p>Forecast margin is saved nightly for every customer project. Once there’s history, the margin page shows how each forecast moved over 30 days. Where an input is missing, Gember says Unknown and counts what’s missing: Partial, 9 inputs missing <a class="cite" href="#fig-margin" aria-label="IP-001, Margin: screenshot of the margin table">[IP-001, Margin]</a>.</p>
+              <p>Forecast margin is saved nightly for every customer project, and a forecast below your line is flagged: SPL-0014 Contact Center Modernization forecasts 30.5% against 35% <a class="cite" href="#fig-margin" aria-label="SPL-0014, Margin: screenshot of the margin table">[SPL-0014, Margin]</a>. Where an input is missing, Gember says Unknown and counts what’s missing: Partial, 6 inputs missing <a class="cite" href="#fig-margin" aria-label="IP-001, Margin: screenshot of the margin table">[IP-001, Margin]</a>. Once there’s history, the page shows how each forecast moved over 30 days.</p>
             </div>
             <div class="facts">
               <p>Revenue follows ASC 606. These are management forecasts, not the accounting record.</p>
@@ -479,8 +480,8 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
             </div>
           </div>
           <figure class="ex ex-margin" id="fig-margin">
-            <div class="frame"><div class="canvas"><img src="assets/product/psa-margin.webp" width="1172" height="700" loading="lazy" decoding="async" alt="Gember PSA margin table. Columns: revenue to date, margin to date, forecast revenue and forecast margin. IP-001 Intake Portal shows revenue to date $25,614.04, margin to date Unknown, forecast revenue $60,000.00, and forecast margin Unknown, Partial, 9 inputs missing. Other projects read Unknown with their own counts of missing inputs."></div></div>
-            <figcaption><span class="cite">[IP-001, Margin]</span> IP-001 Intake Portal is the first row. Every forecast margin reads Unknown, with a count of what’s missing. Gember PSA, demo workspace. <a class="full" href="assets/product/psa-margin.webp">Full screenshot<span class="vh"> of the margin table</span></a></figcaption>
+            <div class="frame"><div class="canvas"><img src="assets/product/psa-margin.webp" width="1172" height="756" loading="lazy" decoding="async" alt="Gember PSA margin table. Columns: revenue to date, margin to date, forecast revenue and forecast margin. SPL-0014 Contact Center Modernization is the first row: revenue to date $48,631.58, margin to date $17,976.63 or 37.0%, forecast revenue $140,000.00, and forecast margin 30.5% in red, Below threshold. IP-001 Intake Portal shows revenue to date $25,614.04, margin to date Unknown, forecast revenue $60,000.00, and forecast margin Unknown, Partial, 6 inputs missing. SPL-0001, SPL-0002 and SPL-0003 forecast 36.8%, 54.8% and 47.7%."></div></div>
+            <figcaption><span class="cite">[SPL-0014, Margin]</span> SPL-0014 Contact Center Modernization, the project whose hours are running ahead of progress, sits first at 30.5%. IP-001 Intake Portal reads Unknown until its inputs are recorded. Gember PSA, demo workspace. <a class="full" href="assets/product/psa-margin.webp">Full screenshot<span class="vh"> of the margin table</span></a></figcaption>
           </figure>
           <div class="cols ask">
             <div class="prose">
