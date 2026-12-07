@@ -1,55 +1,39 @@
-# gember.io landing page
+# gember.io
 
-Single-page site for gember.io, in the Copper & Ink brand. Static HTML, no build step.
+The product site for Gember, the CRM and PSA for professional services firms. One static page in the Copper & Ink brand, served by GitHub Pages from the repo root. No build step, no external requests.
 
-    index.html          the page
-    fonts/              Archivo and Newsreader, woff2
-    assets/favicon.svg  app icon
-    assets/og.png       1200x630 social card (source: assets/og-source.html)
-    preview-*.png       renders for review
+    index.html            the page
+    fonts/                Archivo and Newsreader, woff2
+    assets/product/       real Gember screenshots from a demo workspace (2x webp)
+    assets/favicon.svg    app icon
+    assets/og.png         1200x630 social card (source: assets/og-source.html)
+
+## The page
+
+The hero quotes a real Gember chat answer, "What is driving it: the records do not say.", next to the screenshot it came from. A copper bar draws beside that paragraph on load; it's the page's only animation and it stays still under reduced motion. Below the hero, one bone sheet follows an engagement in five numbered stages (Win, Price and sign, Deliver, Time and close, Know). Each stage pairs a claim with a framed screenshot, and the copy cites its screenshots in the product's own bracket style, such as `[IP-001, Margin]`.
+
+Screenshots are cropped with CSS only. Each figure is a size container, and each frame in it shows one region of its screenshot, set as fractions of the image (`--x0`, `--x1`, `--y0`, `--y1`), so the pixels are scaled and clipped but never edited. The regions change with the container width to keep the UI text legible, and every caption links the full screenshot. If a screenshot is replaced, recheck its crops.
+
+Sign-in to the two workspaces (Vetted Portal, 3Gingers) is a `<details>` disclosure in the header, so it works without JavaScript. The small inline script only closes it on Escape, an outside click, or when focus leaves it.
 
 ## Run it
 
-    cd /mnt/public/HermesAgentWorking/work/gember-io
     python3 -m http.server 8080
 
-Then open http://localhost:8080/. Opening `index.html` directly works too.
+Then open http://localhost:8080/. Opening `index.html` from disk also works, though Chrome logs a CORS error for the two preloaded fonts under `file://`.
 
-## Deploy
+## Social card
 
-gember.io already delegates DNS to Vercel (`ns1/ns2.vercel-dns.com`), so the domain is
-attached at the DNS layer but has no project or certificate yet (TLS fails today).
-
-    npx vercel login
-    npx vercel --prod
-
-Then add `gember.io` and `www.gember.io` as project domains in Vercel. Vercel issues the
-certificate once the domain resolves to the project.
-
-Any static host works the same way: upload the folder as-is.
+`assets/og.png` is a headless Chrome render of `assets/og-source.html` at exactly 1200x630. Re-render it after changing the source, serving the repo over http so the fonts load.
 
 ## Brand
 
-Ink `#17120F`, ash `#2A2320`, bone `#EDE6DC`, copper `#E2703A`, copper text `#A84A18`,
-warm grey `#8A7E74`, warm text on bone `#655B52`, hairline `#3A322C`.
+Ink `#17120F`, ash `#2A2320`, bone `#EDE6DC`, copper `#E2703A`, copper text on bone `#A84A18`, warm grey `#8A7E74` (large text only), muted text `#655B52` on bone and `#A89C91` on ink, hairline `#3A322C` on ink.
 
-Archivo for structure (headings, labels, numbers), Newsreader for reading and the dry
-italic aside. Copper is the only accent and appears as the point, one rule, or one pill.
+Archivo for structure, headings, labels and numbers; Newsreader for reading text and the one dry aside. Copper marks what to look at or act on: the button, the source bar, citations, focus rings, and the single point in the mark.
 
-The gember lockup is the shipped SVG from `Gember Brand/svg/`, embedded inline. It is not
-set in live text.
-
-## Copy sources
-
-Experience numbers come from `KStam_Resume_Masterv2.docx` (C1, Presidio, WWT, Data
-Strategy, Eastern Computer Exchange). Positioning and voice come from the Gember brand
-board v1.0.
+The gember lockup is inline SVG outlines of Archivo Bold, never live text.
 
 ## Open items
 
-- Contact email is `stamkj@gmail.com` because neither gember.io nor 3gingersconsulting.net
-  has MX records yet. Swap in `kris@gember.io` once forwarding exists.
-- No portrait. The About section is typographic on purpose; add a photo when there is one
-  that matches the ink and bone palette.
-- Claims to confirm before this is public: "founder" of 3Gingers Consulting, and the
-  current Vetted Portal title.
+- Contact email is `stamkj@gmail.com`. Swap it everywhere (header, hero, close, footer) once a gember.io address exists.
