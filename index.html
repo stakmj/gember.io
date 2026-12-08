@@ -49,12 +49,12 @@ ol,ul{list-style:none}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
 .on-ink{--focus:var(--copper);background:var(--ink);color:var(--bone)}
 .wrap{max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding:0 var(--pad)}
-.skip{position:absolute;left:-9999px;top:0;z-index:50;background:var(--copper);color:var(--ink);font:600 15px/1 var(--sans);padding:14px 18px;text-decoration:none}
+.skip{position:absolute;left:-9999px;top:0;z-index:50;background:var(--copper);color:var(--ink);font:600 15px/1 var(--sans);padding:12px 16px;text-decoration:none}
 .skip:focus{left:12px;top:12px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
 /* buttons and links */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--copper);color:var(--ink);font:600 15px/1 var(--sans);letter-spacing:.005em;text-decoration:none;transition:background-color .15s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;background:var(--copper);color:var(--ink);font:600 15px/1 var(--sans);letter-spacing:.005em;text-decoration:none;transition:background-color .15s ease}
 .btn:hover{background:var(--bone)}
 .tlink{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1.4 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--line-ink)}
 .tlink:hover{text-decoration-color:var(--copper)}
@@ -74,14 +74,14 @@ a.cite:hover{text-decoration:underline;text-underline-offset:3px}
 .signin summary::marker{content:""}
 .signin summary:hover,.signin[open] summary,.ghost:hover{background:var(--ash)}
 .signin-panel{position:absolute;right:0;top:calc(100% + 8px);width:340px;background:var(--ash);border:1px solid var(--line-ink);padding:8px 0 16px}
-.signin-panel a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:52px;padding:14px 20px;text-decoration:none;font:600 16px/1.3 var(--sans);color:var(--bone)}
+.signin-panel a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:52px;padding:16px 20px;text-decoration:none;font:600 16px/1.3 var(--sans);color:var(--bone)}
 .signin-panel a span{font:400 13px/1.3 var(--sans);color:var(--muted-ink)}
 .signin-panel a:hover{background:var(--line-ink)}
-.signin-panel p{padding:10px 20px 0;font:400 13px/1.45 var(--sans);color:var(--muted-ink)}
+.signin-panel p{padding:12px 20px 0;font:400 13px/1.45 var(--sans);color:var(--muted-ink)}
 
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:center;padding-top:72px;padding-bottom:104px}
-.hero h1{font:700 clamp(30px,2.8vw,40px)/1.12 var(--sans);letter-spacing:-.018em;max-width:20ch;text-wrap:balance}
+.hero h1{font:600 clamp(30px,2.8vw,40px)/1.12 var(--sans);letter-spacing:-.012em;max-width:20ch;text-wrap:balance}
 .setup{margin-top:44px;font:400 19px/1.5 var(--sans);color:var(--muted-ink);max-width:36ch}
 .quote{margin-top:16px;font:400 clamp(32px,3.1vw,46px)/1.1 var(--serif);letter-spacing:-.01em;text-indent:-.38em;text-wrap:balance}
 .after{margin-top:28px;font-size:19px;line-height:1.6;max-width:42ch}
@@ -156,7 +156,7 @@ a.cite:hover{text-decoration:underline;text-underline-offset:3px}
 .sheet{padding-top:112px}
 .grid{display:grid;grid-template-columns:var(--spine) minmax(0,1fr)}
 .grid>.body{grid-column:2;padding-left:var(--gap)}
-h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-width:22ch;text-wrap:balance}
+h2{font:600 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.012em;max-width:22ch;text-wrap:balance}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:32px}
 .prose p{max-width:62ch}
 .prose p+p{margin-top:16px}
@@ -311,7 +311,7 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
         </div>
       </details>
     </nav>
-    <a class="ghost" href="mailto:stamkj@gmail.com?subject=Gember%20walkthrough">Book a walkthrough</a>
+    <a class="ghost" href="mailto:hello@gember.io?subject=Gember%20walkthrough">Book a walkthrough</a>
   </div>
 </header>
 
@@ -325,7 +325,7 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
         <p class="after">That’s SPL-0014 Contact Center Modernization. The same answer scoped itself to 19 projects, named six <span class="nw">At-risk</span> and one Blocked with the record behind each, and flagged five where the customer still sees <span class="nw">On-track</span>. Where the record ran out, it said so: “The record does not say whether that milestone slipped.” <a class="cite" href="#fig-chat" aria-label="All visible, Chat: screenshot of the chat answer">[All visible, Chat]</a></p>
         <p class="claim">Gember shows its work. Every answer states its scope and cites its records, and when the record can’t support an answer, it says so.</p>
         <div class="actions">
-          <a class="btn" href="mailto:stamkj@gmail.com?subject=Gember%20walkthrough">Book a walkthrough</a>
+          <a class="btn" href="mailto:hello@gember.io?subject=Gember%20walkthrough">Book a walkthrough</a>
           <a class="tlink" href="#engagement">Follow an engagement</a>
         </div>
       </div>
@@ -373,7 +373,7 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
             <div class="facts">
               <p>Mailboxes connect over OAuth2, or IMAP and SMTP, with threading. An assistant inside the CRM has twelve tools, and it asks before it writes anything.</p>
               <p>Workflows run on deal, ticket and company events. There’s a public API with scoped tokens, and CSV import and export.</p>
-              <p class="muted">Plus segments, templates, campaigns and drip sequences, custom fields, duplicate merge, a pipeline report and an installable mobile web app.</p>
+              <p class="muted">Campaigns run from segments and templates, with drip sequences. Custom fields, duplicate merge, a pipeline report and an installable mobile web app round it out.</p>
             </div>
           </div>
           <figure class="ex ex-deal" id="fig-deal">
@@ -509,8 +509,8 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
         <div class="body">
           <h2 id="h-close"><span>Win the work.</span> <span>Run the work.</span> <span>Know the numbers.</span></h2>
           <div class="actions">
-            <a class="btn" href="mailto:stamkj@gmail.com?subject=Gember%20walkthrough">Book a walkthrough</a>
-            <a class="mail" href="mailto:stamkj@gmail.com?subject=Gember%20walkthrough">stamkj@gmail.com</a>
+            <a class="btn" href="mailto:hello@gember.io?subject=Gember%20walkthrough">Book a walkthrough</a>
+            <a class="mail" href="mailto:hello@gember.io?subject=Gember%20walkthrough">hello@gember.io</a>
           </div>
           <div class="also">
             <p>Already working in Gember? Sign in to your workspace:</p>
@@ -532,14 +532,14 @@ h2{font:700 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.022em;max-w
       <nav aria-labelledby="f-ws">
         <p class="label" id="f-ws">Workspaces</p>
         <ul>
-          <li><a href="https://vetted.gember.io/">Vetted Portal</a><a class="sub" href="https://vettedportal.com">vettedportal.com</a></li>
+          <li><a href="https://vetted.gember.io/">Vetted Portal</a><a class="sub" href="https://vetted.gember.io/">vetted.gember.io</a></li>
           <li><a href="https://3g.gember.io/">3Gingers</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="f-gember">
         <p class="label" id="f-gember">Gember</p>
         <ul>
-          <li><a href="mailto:stamkj@gmail.com?subject=Gember%20walkthrough">Book a walkthrough</a></li>
+          <li><a href="mailto:hello@gember.io?subject=Gember%20walkthrough">Book a walkthrough</a></li>
           <li><a href="https://www.threegingers.net/">Built by 3Gingers Consulting</a></li>
           <li><a href="https://www.threegingers.net/privacy.html">Privacy</a></li>
         </ul>
