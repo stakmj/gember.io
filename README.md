@@ -36,4 +36,4 @@ The gember lockup is inline SVG outlines of Archivo Bold, never live text.
 
 ## Open items
 
-- Contact email is `stamkj@gmail.com`. Swap it everywhere (header, hero, close, footer) once a gember.io address exists.
+- Contact email is `hello@gember.io` (header, hero, close, footer). The mailbox must exist before this goes live.
