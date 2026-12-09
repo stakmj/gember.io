@@ -3,25 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gember: the CRM and PSA that shows its work</title>
-<meta name="description" content="Gember is the CRM and PSA for professional services firms. One record from the first conversation to month-end close, and every answer cites the records behind it.">
+<title>Gember CRM and Gember PSA for professional services firms</title>
+<meta name="description" content="Sellers work in Gember CRM. Delivery works in Gember PSA. The customer, the quote, the SOW and the tickets move between them, so nobody re-keys them.">
 <link rel="canonical" href="https://www.gember.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.gember.io/">
-<meta property="og:title" content="Gember: the CRM and PSA that shows its work">
-<meta property="og:description" content="One record from the first conversation to month-end close. Every answer states its scope and cites the records behind it.">
+<meta property="og:title" content="Gember CRM and Gember PSA for professional services firms">
+<meta property="og:description" content="Sellers work in Gember CRM. Delivery works in Gember PSA. The customer, the quote, the SOW and the tickets move between them, so nobody re-keys them.">
 <meta property="og:image" content="https://www.gember.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gember: the CRM and PSA that shows its work">
-<meta name="twitter:description" content="One record from the first conversation to month-end close. Every answer states its scope and cites the records behind it.">
+<meta name="twitter:title" content="Gember CRM and Gember PSA for professional services firms">
+<meta name="twitter:description" content="Sellers work in Gember CRM. Delivery works in Gember PSA. The customer, the quote, the SOW and the tickets move between them, so nobody re-keys them.">
 <meta name="twitter:image" content="https://www.gember.io/assets/og.png">
 <meta name="theme-color" content="#17120F">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Archivo-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/product/psa-ask-detail.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/product/hero-psa.webp" media="(min-width: 1180px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/product/hero-crm.webp" media="(min-width: 1180px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/product/hero-psa-m.webp" media="(max-width: 1179px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/product/hero-crm-m.webp" media="(max-width: 1179px)" fetchpriority="high">
 <style>
 @font-face{font-family:"Archivo";src:url("fonts/Archivo-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo";src:url("fonts/Archivo-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
@@ -30,36 +34,43 @@
 @font-face{font-family:"Newsreader";src:url("fonts/Newsreader-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
+/* Copper & Ink. Copper means one thing below the hero: something crossing from one app to the other. */
 :root{
   --ink:#17120F; --ash:#2A2320; --bone:#EDE6DC; --copper:#E2703A; --copper-text:#A84A18;
   --warm:#8A7E74; --muted-bone:#655B52; --muted-ink:#A89C91; --line-ink:#3A322C; --line-bone:rgba(23,18,15,.16);
   --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --max:1240px; --pad:48px; --spine:200px; --gap:40px;
+  --pad:32px; --seam:48px;
+  /* one 1440 pixel, scaled with the lanes: valid inside a .cq container */
+  --u:calc((100cqw - var(--seam)) / 1280);
   --focus:var(--copper-text);
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--bone);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+html{-webkit-text-size-adjust:100%}
+html:focus-within{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font:400 19px/30px var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 ol,ul{list-style:none}
 ::selection{background:var(--copper);color:var(--ink)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
 .on-ink{--focus:var(--copper);background:var(--ink);color:var(--bone)}
-.wrap{max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding:0 var(--pad)}
-.skip{position:absolute;left:-9999px;top:0;z-index:50;background:var(--copper);color:var(--ink);font:600 15px/1 var(--sans);padding:12px 16px;text-decoration:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.cq{container-type:inline-size}
+.skip{position:absolute;left:-9999px;top:0;z-index:50;display:flex;align-items:center;min-height:44px;background:var(--copper);color:var(--ink);font:600 15px/1 var(--sans);padding:12px 16px;text-decoration:none}
 .skip:focus{left:12px;top:12px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}
 
 /* buttons and links */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;background:var(--copper);color:var(--ink);font:600 15px/1 var(--sans);letter-spacing:.005em;text-decoration:none;transition:background-color .15s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;background:var(--copper);color:var(--ink);font:600 15px/1 var(--sans);text-decoration:none;transition:background-color .15s ease}
 .btn:hover{background:var(--bone)}
 .tlink{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1.4 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--line-ink)}
 .tlink:hover{text-decoration-color:var(--copper)}
-.cite{font:600 13px/1.45 var(--sans);font-variant-numeric:tabular-nums;color:var(--copper-text);text-decoration:none;white-space:nowrap}
-a.cite:hover{text-decoration:underline;text-underline-offset:3px}
+.cite{font:600 13px/19px var(--sans);font-variant-numeric:tabular-nums;color:var(--copper-text);text-decoration:none;white-space:nowrap}
+a.cite{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+a.cite:hover{text-decoration-color:currentColor}
 .on-ink .cite{color:var(--copper)}
 
 /* header */
@@ -72,6 +83,8 @@ a.cite:hover{text-decoration:underline;text-underline-offset:3px}
 .signin summary{list-style:none}
 .signin summary::-webkit-details-marker{display:none}
 .signin summary::marker{content:""}
+.signin summary::after{content:"";margin-left:10px;border-style:solid;border-width:5px 4.5px 0;border-color:currentColor transparent transparent;transition:transform .15s ease}
+.signin[open] summary::after{transform:rotate(180deg)}
 .signin summary:hover,.signin[open] summary,.ghost:hover{background:var(--ash)}
 .signin-panel{position:absolute;right:0;top:calc(100% + 8px);width:340px;background:var(--ash);border:1px solid var(--line-ink);padding:8px 0 16px}
 .signin-panel a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:52px;padding:16px 20px;text-decoration:none;font:600 16px/1.3 var(--sans);color:var(--bone)}
@@ -79,219 +92,310 @@ a.cite:hover{text-decoration:underline;text-underline-offset:3px}
 .signin-panel a:hover{background:var(--line-ink)}
 .signin-panel p{padding:12px 20px 0;font:400 13px/1.45 var(--sans);color:var(--muted-ink)}
 
+/* exhibits: each frame is its own pre-cut image. --d, --t and --m are its CSS widths
+   at 1180 and up (in 1440 pixels, scaled with the lanes), at 760 to 1179, and at 759 and below. */
+.fig{position:relative;width:min(100%,calc(var(--t,var(--d)) * 1px))}
+.fig img{display:block;height:auto;border:1px solid var(--line-bone);border-radius:4px;background:var(--bone)}
+.fig img:not(.strip){width:100%}
+.app{font:600 14px/18px var(--sans);margin-bottom:8px}
+.app span{font-weight:400;color:var(--muted-bone)}
+.fig figcaption{margin-top:10px;font:400 13px/19px var(--sans);color:var(--muted-bone);max-width:72ch}
+.fig figcaption .cite{margin-right:2px}
+.full{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-color:var(--muted-bone);text-decoration-thickness:1px;text-underline-offset:3px}
+.full:hover{text-decoration-thickness:2px}
+.on-ink .app span,.on-ink .fig figcaption{color:var(--muted-ink)}
+.on-ink .fig img{border-color:transparent}
+.on-ink .full{text-decoration-color:var(--muted-ink)}
+.stack{display:grid;gap:12px}
+.lanes>.stack{gap:40px}
+.only-m,.only-m.stack,.only-t,.only-t.stack,.cap-t,.fig img.only-t{display:none}
+.fig img.rule-d{width:76.86%}
+.rule-s{gap:6px}
+
+/* hand-off lines: 2px, copper-text on bone, copper on ink, with a small arrowhead */
+.hand{color:var(--copper-text);display:flex;align-items:center;gap:12px;margin:16px 0 16px 22px}
+.on-ink .hand{color:var(--copper)}
+.hl{position:relative;display:block;flex:none;width:2px;height:40px;background:currentColor}
+.hl::before,.hl::after{content:"";position:absolute;display:none;border:0 solid transparent}
+.hlab{font:600 13px/18px var(--sans)}
+/* vertical (stacked): source above, arrow at the bottom; both ways gets one at the top too */
+.hand .hl::after{display:block;left:-5px;bottom:-2px;border-width:9px 6px 0;border-top-color:currentColor}
+.hand.two .hl::before{display:block;left:-5px;top:-2px;border-width:0 6px 9px;border-bottom-color:currentColor}
+
+/* lanes: CRM on the left, PSA on the right, a seam between. Only at 1180 and up. */
+.lanes>*+*{margin-top:32px}
+.lanes+.lanes{margin-top:40px}
+.lanes>.hand{margin:14px 0 14px 22px}
+.lanes>.hand+*{margin-top:0}
+.acct>.hand{display:none}
+.know-a>.fig{margin-top:32px}
+
 /* hero */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:center;padding-top:72px;padding-bottom:104px}
-.hero h1{font:600 clamp(30px,2.8vw,40px)/1.12 var(--sans);letter-spacing:-.012em;max-width:20ch;text-wrap:balance}
-.setup{margin-top:44px;font:400 19px/1.5 var(--sans);color:var(--muted-ink);max-width:36ch}
-.quote{margin-top:16px;font:400 clamp(32px,3.1vw,46px)/1.1 var(--serif);letter-spacing:-.01em;text-indent:-.38em;text-wrap:balance}
-.after{margin-top:28px;font-size:19px;line-height:1.6;max-width:42ch}
-.claim{margin-top:24px;padding-top:20px;border-top:1px solid var(--line-ink);font:600 20px/1.4 var(--sans);letter-spacing:-.005em;max-width:32ch;text-wrap:balance}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px}
-.hero .ex{margin-top:4px}
+.hero .wrap{padding-top:40px;padding-bottom:56px}
+.hero h1{font:700 44px/48px var(--sans);letter-spacing:-.015em}
+.hero h1 span{white-space:nowrap}
+.hero h1 .l3{display:block}
+.hand-s{margin-top:12px;font:600 20px/26px var(--sans);max-width:44em}
+.hero-cq{margin-top:24px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--seam) minmax(0,1fr);grid-template-areas:"copy copy copy" "crm seam psa" "demo demo demo";position:relative}
+.hero-copy{grid-area:copy;margin-bottom:28px}
+.lede{font:400 18px/28px var(--serif);max-width:60ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:20px}
+.hero .actions{align-items:flex-start}
+.hero .actions .tlink{margin-top:2px}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.alt-mail{font:400 14px/20px var(--sans);color:var(--muted-ink)}
+.alt-mail a{position:relative;color:var(--bone);text-decoration:underline;text-decoration-color:var(--muted-ink);text-underline-offset:3px}
+.alt-mail a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px}
+.alt-mail a:hover{text-decoration-color:var(--copper)}
+.h-seam{grid-area:seam;justify-self:center;width:1px;background:var(--line-ink)}
+.hero .h-psa{grid-area:psa;width:min(100%,505px)}
+.hero .net{margin-top:12px}
+.hero .h-crm{grid-area:crm;justify-self:end;width:min(100%,420px);margin-top:max(0px, 31.96px + min((100cqw - var(--seam)) / 2, 505px) * .2079 - min((100cqw - var(--seam)) / 2, 420px) * .2663)}
+.demo{grid-area:demo;margin-top:20px;font:400 13px/19px var(--sans);color:var(--muted-ink)}
+.hero .hand{grid-area:seam;align-self:start;position:relative;z-index:1;margin:calc(57.43px + min((100cqw - var(--seam)) / 2, 505px) * .2079) 0 0}
+.hero .hand .hl{width:100%;height:2px;transform-origin:right center;animation:draw-x .6s cubic-bezier(.2,.7,.2,1) .45s both}
+.hero .hand .hl::after{display:none}
+.hero .hand .hl::before{display:block;left:-2px;top:-5px;border-width:6px 9px 6px 0;border-right-color:currentColor;animation:head .12s linear .93s both}
+@keyframes draw-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes draw-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes head{from{opacity:0}to{opacity:1}}
 
-/* exhibits. A figure is a size container. Each .frame shows one region of its screenshot:
-   --x0/--x1 and --y0/--y1 are fractions of the image, --fw is the frame width, --in a side inset
-   where the screenshot background continues, and --cw (canvas width) follows from them, so the pixels are only scaled and clipped. */
-.ex{container-type:inline-size;position:relative}
-.ex-stage{position:relative}
-.frames{display:grid;justify-items:start;gap:12px}
-.frame{--x0:0;--x1:1;--y0:0;--y1:1;--fw:100cqw;--in:0px;--cw:calc((var(--fw) - 2 * var(--in)) / (var(--x1) - var(--x0)));
-  position:relative;overflow:hidden;width:var(--fw);max-width:100%;height:calc(var(--cw) / var(--ar) * (var(--y1) - var(--y0)));border-radius:6px;background:var(--bone)}
-.frame::after{content:"";position:absolute;inset:0;border:1px solid var(--line-bone);border-radius:inherit;pointer-events:none}
-.on-ink .frame::after{border-color:transparent}
-.canvas{position:absolute;width:var(--cw);left:calc(var(--in) - var(--cw) * var(--x0));clip-path:inset(0 calc(var(--cw) * (1 - var(--x1))) 0 calc(var(--cw) * var(--x0)));top:calc(var(--cw) / var(--ar) * var(--y0) * -1)}
-.canvas img{width:100%;height:auto}
-.alt-crop{display:none}
-.ex figcaption{margin-top:12px;font:400 13px/1.45 var(--sans);color:var(--muted-bone);max-width:72ch}
-.on-ink .ex figcaption{color:var(--muted-ink)}
-.ex figcaption .cite{margin-right:4px}
-.full{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:3px}
-.nw{white-space:nowrap}
-
-/* the hero source bar: sits beside the two quoted lines in the SPL-0014 row (83.1% to 89.3% of the image height) */
-.src-bar{position:absolute;left:-22px;width:3px;background:var(--copper);transform-origin:top;
-  top:calc(var(--cw) / var(--ar) * (0.831 - var(--y0)));height:calc(var(--cw) / var(--ar) * 0.062);
-  animation:draw .7s cubic-bezier(.2,.7,.2,1) .45s both}
-@keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.src-bar{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
-
-/* hero: question to the SPL-0014 row when there's room, else a 640px canvas clipped on the right; on phones, the Driver column from the table header to the SPL-0014 row */
-.ex-ask{--ar:1.262}
-.ex-ask .ex-stage>*{--cw:100cqw;--y0:0;--y1:1}
-@container (max-width:599px){ .ex-ask .ex-stage>*{--cw:max(640px,100cqw)} }
-@container (max-width:459px){ .ex-ask .ex-stage>*{--x0:.325;--y0:.393;--y1:.995} }
-
-/* Win: the deal header with its stat cards, then the Line items panel at 1.1 scale */
-.ex-deal{--ar:2.0828}
-.ex-deal .d-head{--y1:.425}
-.ex-deal .d-lines{--x0:.668;--x1:.976;--y0:.626;--y1:.98;--fw:min(100cqw,430px)}
-@container (max-width:899px){ .ex-deal .d-head{--x1:.745} }
-@container (max-width:599px){
-  .ex-deal .d-head{--x1:.31;--y0:.02;--y1:.195}
-  .ex-deal .d-amount{display:block;--x0:.01;--x1:.258;--y0:.205;--y1:.42}
-  .ex-deal .frame.d-lines{--fw:100cqw}
-}
-
-/* Deliver: the whole board from 900px; below that, anchored left on the title, badges and instruction line */
-.ex-board{--ar:2.2911}
-@container (max-width:899px){ .ex-board .b-main{--x1:.588;--y0:.02;--y1:.515} }
-@container (max-width:599px){
-  .ex-board .b-main{--x1:.3061;--y0:.025;--y1:.165;--in:8px}
-  .ex-board .b-rule{display:block;--x0:.3062;--x1:.537;--y0:.095;--y1:.16;--in:16px}
-  .ex-board .b-hours{display:block;--x0:.396;--x1:.589;--y0:.265;--y1:.515}
-}
-
-/* Time and close: the Submitted time panel; on phones, the Actions column and the rule above it */
-.ex-approvals{--ar:1.9533}
-.ex-approvals .frame{--x0:.038;--x1:.962;--y0:.553;--y1:.972}
-@container (max-width:899px){ .ex-approvals .frame{--x0:.225} }
-@container (max-width:599px){ .ex-approvals .frame{--x0:.638;--y0:.565;--y1:.95} }
-
-/* Know: the margin table without the Last 30 days column; on phones, margin to date through forecast margin */
-.ex-margin{--ar:1.5503}
-.ex-margin .frame{--x0:.037;--x1:.812;--y0:.324;--y1:.835;--fw:min(100cqw,1000px)}
-@container (max-width:599px){ .ex-margin .frame{--x0:.49;--y0:.343;--y1:.653} }
-
-/* the engagement sheet */
-.sheet{padding-top:112px}
-.grid{display:grid;grid-template-columns:var(--spine) minmax(0,1fr)}
-.grid>.body{grid-column:2;padding-left:var(--gap)}
-h2{font:600 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.012em;max-width:22ch;text-wrap:balance}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:32px}
+/* the story sheet */
+.sheet{padding-bottom:24px}
+.stage{border-top:1px solid var(--line-bone);padding:80px 0 88px}
+.stage:first-child{border-top:0}
+.stage-line{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;margin-bottom:16px;font-family:var(--sans)}
+.stage-line .n{font:700 40px/40px var(--sans);font-variant-numeric:tabular-nums;color:var(--warm);letter-spacing:-.02em}
+.stage-line .t{font:600 19px/24px var(--sans)}
+.stage-line .side{font:400 15px/20px var(--sans);color:var(--muted-bone)}
+h2{font:600 34px/40px var(--sans);letter-spacing:-.01em;max-width:22em;text-wrap:balance}
+.stage-head{margin-bottom:32px}
 .prose p{max-width:62ch}
 .prose p+p{margin-top:16px}
-.facts{font:400 15px/1.55 var(--sans)}
-.facts p+p{margin-top:14px}
-.facts .aside{font:italic 400 19px/1.5 var(--serif)}
+.facts{font:400 15px/23px var(--sans);max-width:56ch}
+.facts p+p{margin-top:12px}
 .muted{color:var(--muted-bone)}
+.aside{font:italic 400 19px/28px var(--serif);max-width:52ch}
+.aside-s{font:400 15px/23px var(--sans);color:var(--muted-bone)}
+.handoff .hlab{display:block;color:var(--copper-text);margin-bottom:6px}
+.after{margin-top:32px}
 
-.index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line-bone)}
-.index a{display:block;height:100%;padding:18px 20px 22px 0;text-decoration:none}
-.index .n{display:block;font:700 28px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--warm);letter-spacing:-.02em}
-.index .t{display:block;margin-top:10px;font:600 16px/1.3 var(--sans)}
-.index a:hover .t{text-decoration:underline;text-decoration-color:var(--copper-text);text-underline-offset:4px}
+/* story intro and its stage map */
+.intro{padding-top:88px;padding-bottom:80px}
+.intro .prose{margin-top:24px}
+.map-cq{margin-top:48px}
+.map-head{display:none}
+.map li{border-top:1px solid var(--line-bone)}
+.map li:last-child{border-bottom:1px solid var(--line-bone)}
+.map a{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;min-height:48px;padding:10px 0;text-decoration:none;font-family:var(--sans)}
+.map .n{min-width:24px;font:700 22px/28px var(--sans);font-variant-numeric:tabular-nums;color:var(--warm)}
+.map .t{font:600 17px/28px var(--sans)}
+.map .side{font:400 15px/28px var(--sans);color:var(--muted-bone)}
+.map a:hover .t{text-decoration:underline;text-decoration-color:var(--copper-text);text-underline-offset:4px}
+.map .dup,.map .mx,.map .mlab{display:none}
 
-.stage{border-top:1px solid var(--line-bone);scroll-margin-top:0}
-.stage-mark{grid-column:1;grid-row:1;align-self:start;position:sticky;top:0;padding:64px 0 24px}
-.stage-mark .n{display:block;font:700 64px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--warm)}
-.stage-mark .t{display:block;margin-top:12px;font:600 16px/1.3 var(--sans);max-width:10ch}
-.stage>.body{grid-row:1;border-left:1px solid var(--line-bone);padding-top:64px;padding-bottom:104px}
-.stage .ex{margin-top:56px;background:var(--bone);z-index:1}
-.stage .ex figcaption{padding-bottom:4px}
+/* Run one, or both */
+.solo h3,.both-h{font:600 19px/24px var(--sans);margin-bottom:10px}
+.solo p{font:400 17px/27px var(--serif);max-width:60ch}
+.both{margin-top:56px}
+.both ol{border-top:1px solid var(--line-bone)}
+.both li{padding:14px 0;border-bottom:1px solid var(--line-bone);font:400 15px/23px var(--sans)}
+.both .dir{display:flex;align-items:center;gap:10px;margin-bottom:6px;color:var(--copper-text);font:600 13px/18px var(--sans)}
+.both .dir .hl{width:40px;height:2px;order:2}
+.both .dir .hl::after{display:none}
+.both .to-psa .hl::after{display:block;right:-2px;left:auto;bottom:auto;top:-5px;border-width:6px 0 6px 9px;border-color:transparent;border-left-color:currentColor}
+.both .to-crm .hl::before,.both .two .hl::before{display:block;left:-2px;top:-5px;border-width:6px 9px 6px 0;border-color:transparent;border-right-color:currentColor}
+.both .two .hl::after{display:block;right:-2px;left:auto;bottom:auto;top:-5px;border-width:6px 0 6px 9px;border-color:transparent;border-left-color:currentColor}
+.both .p{max-width:60ch}
+.tenancy{margin-top:24px;font:400 15px/23px var(--sans);color:var(--muted-bone);max-width:72ch}
 
-.chain{margin-top:2px}
-.chain li{padding:12px 0;border-top:1px solid var(--line-bone);font:400 15px/1.5 var(--sans)}
-.chain li:first-child{border-top:0;padding-top:0}
-.chain .note{display:block;margin-top:4px;color:var(--muted-bone)}
-
-.gov{border-top:1px solid var(--line-bone)}
-.gov div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line-bone)}
-.gov dt{font:600 15px/1.5 var(--sans)}
-.gov dd{font:400 15px/1.5 var(--sans)}
-.gov+p{margin-top:12px}
-
-/* Deliver: the board breaks the spine */
-.stage-wide>.body{padding-bottom:0}
-.stage-wide>.ex-board{grid-column:1 / -1;grid-row:2;margin-top:56px}
-.stage-wide>.body-after{grid-row:3;padding-top:48px;padding-bottom:104px}
-
-/* close */
-.close{padding-top:112px}
-.built p{font-size:22px;line-height:1.5;max-width:44ch}
-.built .tlink{margin-top:12px}
-.closing{margin-top:96px;padding:72px 0 104px;border-top:1px solid var(--line-ink)}
-.closing h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;max-width:none}
-.closing h2 span{display:block}
-.closing .actions{margin-top:44px}
+/* close and footer */
+.close{padding:88px 0 96px}
+.built p{font:400 21px/32px var(--serif);max-width:44ch}
+.built .tlink{margin-top:8px}
+.closing{margin-top:72px;padding-top:56px;border-top:1px solid var(--line-ink)}
+.closing .actions{margin-top:28px}
 .closing .mail{display:inline-flex;align-items:center;min-height:44px;font:400 17px/1.4 var(--sans);color:var(--bone);text-decoration:underline;text-decoration-color:var(--line-ink);text-underline-offset:5px}
 .closing .mail:hover{text-decoration-color:var(--copper)}
 .also{margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:20px;font:400 15px/1.6 var(--sans);color:var(--muted-ink)}
 .also ul{display:flex;gap:20px}
 .also a{color:var(--bone);text-underline-offset:4px;text-decoration-color:var(--line-ink)}
 .also a:hover{text-decoration-color:var(--copper)}
-
-/* footer */
+.also .note{flex-basis:100%;font-size:13px}
 .foot{border-top:1px solid var(--line-ink)}
-.foot .wrap{display:grid;grid-template-columns:var(--spine) minmax(0,1fr);padding-top:48px;padding-bottom:56px;row-gap:32px}
+.foot .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);padding-top:48px;padding-bottom:56px;row-gap:32px}
 .foot svg{width:150px;height:auto}
-.foot-links{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:24px 72px;padding-left:var(--gap)}
-.foot .label{font:600 13px/1.4 var(--sans);color:var(--muted-ink)}
+.foot-links{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:24px 72px}
+.foot .label{font:600 13px/18px var(--sans);color:var(--muted-ink)}
 .foot ul{margin-top:10px}
-.foot li a{display:inline-block;padding:5px 0;font:400 15px/1.45 var(--sans);color:var(--bone);text-decoration:none}
+.foot li a{display:inline-block;padding:5px 0;font:400 15px/22px var(--sans);color:var(--bone);text-decoration:none}
 .foot li a:hover{text-decoration:underline;text-decoration-color:var(--copper);text-underline-offset:4px}
-.foot li a.sub{margin-left:12px;font-size:13px;color:var(--muted-ink)}
-.foot small{grid-column:2;padding-left:var(--gap);font:400 13px/1.45 var(--sans);color:var(--muted-ink)}
+.foot li a .sub{margin-left:12px;font-size:13px;color:var(--muted-ink)}
+.foot small{grid-column:2;font:400 13px/19px var(--sans);color:var(--muted-ink)}
 
-/* below 1180: tighter margins, the spine shows numerals only; the hero keeps two columns down to 900 */
+/* ---------- 1180 and up: two lanes and a seam ---------- */
+@media (min-width:1180px){
+  :root{--pad:48px;--seam:64px}
+  .lanes{display:grid;grid-template-columns:minmax(0,1fr) var(--seam) minmax(0,1fr);position:relative;align-items:start}
+  .lanes>*+*{margin-top:0}
+  .lanes>.l{grid-column:1}
+  .lanes>.r{grid-column:3}
+  .lanes>.span{grid-column:1 / -1}
+  .seam::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line-bone);pointer-events:none}
+  .lanes+.lanes{margin-top:48px}
+  .fig{width:calc(var(--d) * var(--u))}
+  .app{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .know-a>.fig{margin-top:0}
+  .acct>.hand{display:flex}
+  .lanes>.l.fig,.lanes>.l>.fig{margin-left:auto}
+  .wide{margin-left:auto}
+  .pair>*{grid-row:1}
+  .pair>.fig{margin-top:calc(var(--off,0) * var(--u))}
+  /* Win: the customer hand-off text above the contacts, the timeline from the bottom of the PSA customer */
+  .win-pair{grid-template-rows:calc(323 * var(--u)) auto auto auto}
+  .win-pair>.w-ho{grid-row:1;align-self:start}
+  .win-pair>.w-ct{grid-row:2}
+  .win-pair>.w-cu{grid-row:1 / 3}
+  .win-pair>.w-tl{grid-row:3;margin-top:48px}
+  .win-pair>.w-bd{grid-row:4;margin-top:40px}
+  .pair>.hand{position:absolute;margin:0;left:calc(50% - var(--seam) / 2);width:var(--seam);top:calc(26px + var(--y) * var(--u) - 1px)}
+  .pair>.hand .hl,.acct .hand .hl{width:100%;height:2px}
+  .pair>.hand .hlab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pair>.hand .hl::after,.acct .hand .hl::after{display:none}
+  .to-psa .hl::after{display:block!important;left:auto;right:-2px;bottom:auto;top:-5px;border-width:6px 0 6px 9px;border-color:transparent;border-left-color:currentColor}
+  .to-crm .hl::before,.pair>.two .hl::before,.mx.two .hl::before{display:block;left:-2px;top:-5px;border-width:6px 9px 6px 0;border-color:transparent;border-right-color:currentColor}
+  .pair>.two .hl::after,.mx.two .hl::after{display:block!important;left:auto;right:-2px;bottom:auto;top:-5px;border-width:6px 0 6px 9px;border-color:transparent;border-left-color:currentColor}
+
+  .hero .wrap{padding-top:48px;padding-bottom:40px}
+  .hero h1{font-size:56px;line-height:58px}
+  .hand-s{margin-top:16px;font-size:24px;line-height:30px}
+  .hero-cq{margin-top:32px}
+  .hero-grid{grid-template-rows:minmax(max(calc(262.4 * var(--u)), 248px),auto) auto auto;grid-template-areas:"copy seam psa" "crm seam psa" "demo demo demo"}
+  .hero-copy{margin-bottom:0;padding-bottom:12px;align-self:start}
+  .lede{font-size:21px;line-height:32px;max-width:44ch}
+  .actions{margin-top:24px}
+  .h-seam{grid-row:1 / 3}
+  .hero .h-psa{width:100%;align-self:start;margin-top:max(0px, 248px - 262.4 * var(--u))}
+  .hero .h-crm{width:calc(540 * var(--u));margin-top:0}
+  .hero .hand{grid-row:1 / 3;margin-top:calc(25px + 406.2 * var(--u) + max(0px, 248px - 262.4 * var(--u)))}
+  .demo{margin-top:16px}
+
+  .stage{padding:96px 0 104px}
+  h2{font-size:40px;line-height:44px}
+  .intro{padding-top:104px;padding-bottom:96px}
+
+  .map-head{display:grid;font:600 14px/18px var(--sans);color:var(--muted-bone);margin-bottom:12px}
+  .map-head .l{text-align:right}
+  .map{position:relative}
+  .map::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line-bone)}
+  .map li,.map li:last-child{border:0;display:grid;grid-template-columns:minmax(0,1fr) var(--seam) minmax(0,1fr);align-items:center;min-height:48px}
+  .map a{grid-row:1;min-height:44px;padding:8px 0;align-items:center}
+  .map .side{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .map .in-l{grid-column:1;justify-self:end;margin-right:14px}
+  .map .in-r{grid-column:3;justify-self:start;margin-left:14px}
+  .map .dup{display:flex}
+  .map .mx{display:block;grid-column:2;grid-row:1;color:var(--copper-text)}
+  .map .mx .hl{width:100%;height:2px}
+  .map .mx .hl::after{display:none}
+  .map .mlab{display:block;grid-row:1;font:600 13px/18px var(--sans);color:var(--copper-text)}
+  .map .mlab.l{grid-column:1;justify-self:end;margin-right:14px}
+  .map .mlab.r{grid-column:3;justify-self:start;margin-left:14px}
+
+  .handoff{padding-top:4px}
+  .acct{position:relative}
+  .acct>.l,.acct>.r{grid-row:1}
+  .acct .hand{position:absolute;margin:0;left:calc(50% - var(--seam) / 2);top:calc(26px + var(--y) * var(--u) - 1px);gap:8px}
+  .acct .hand .hl{width:calc(var(--seam) + 16px)}
+  .acct .hand .hlab{white-space:nowrap}
+
+  .know-a{display:grid;grid-template-columns:minmax(0,1fr) calc(905 * var(--u));column-gap:48px;align-items:start}
+  .know-a .fig{grid-column:2}
+
+  .both li{display:grid;grid-template-columns:minmax(0,1fr) var(--seam) minmax(0,1fr);align-items:center;padding:12px 0}
+  .both .dir{grid-column:1 / 3;margin:0;gap:12px}
+  .both .dir .hl{flex:1;width:auto;order:2}
+  .both .p{grid-column:3;padding-left:16px}
+  .solo .r,.solo .l{max-width:none}
+
+  .close{padding:104px 0 112px}
+  .built p{font-size:22px;line-height:34px}
+}
+
+/* ---------- 1179 and below: frames cut for narrower screens ---------- */
 @media (max-width:1179px){
-  :root{--pad:32px;--spine:120px;--gap:32px}
-  .hero .wrap{column-gap:40px;padding-top:56px;padding-bottom:88px}
-  .stage-mark{position:static}
+  .only-t,.fig img.only-t{display:block}
+  .only-t.stack{display:grid}
+  .cap-t{display:inline}
+  .hide-t{display:none}
 }
-@media (max-width:899px){
-  :root{--pad:24px}
-  .hero .wrap{grid-template-columns:minmax(0,1fr)}
-  .quote{max-width:24ch}
-  .hero .ex{margin-top:56px;max-width:790px}
-  .src-bar{left:-14px}
-  .cols{grid-template-columns:minmax(0,1fr);gap:24px}
-  .stage .ex{margin-left:calc(-1 * (var(--spine) + var(--gap)))}
-  .stage-wide>.ex-board{margin-left:0}
-}
+
+/* ---------- 759 and below ---------- */
 @media (max-width:759px){
-  :root{--pad:20px;--gap:0px}
-  body{font-size:17px}
-  .top .wrap{height:68px;gap:12px}
+  :root{--pad:20px}
+  body{font-size:17px;line-height:27px}
+  .top .wrap{height:68px}
   .brand svg{width:120px}
   .top .ghost{display:none}
   .ws,.signin{position:static}
   .signin-panel{left:0;right:0;top:100%;width:auto;border-left:0;border-right:0}
-  .hero .wrap{padding-top:40px;padding-bottom:72px}
-  .hero h1{font-size:27px}
-  .setup{margin-top:32px;font-size:17px}
-  .quote{font-size:30px;text-indent:0}
-  .after{font-size:17px}
-  .claim{font-size:19px}
-  .actions .btn{width:100%}
-  .hero .ex{margin-top:48px}
-  .src-bar{left:6px}
-  .ex{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
-  .frame{border-radius:0}
-  .frame::after{border-left:0;border-right:0}
-  .ex-deal .d-lines{margin-left:var(--pad);border-radius:6px}
-  .ex-deal .d-lines::after{border-left:1px solid var(--line-bone);border-right:1px solid var(--line-bone)}
-  .ex figcaption{padding:0 var(--pad)}
-  .full{display:flex;align-items:center;width:max-content;min-height:44px;margin-left:0}
-  .sheet{padding-top:72px}
-  .grid{grid-template-columns:minmax(0,1fr)}
-  .grid>.body{grid-column:1;padding-left:0}
-  .index{grid-template-columns:minmax(0,1fr);margin-top:40px}
-  .index li{border-bottom:1px solid var(--line-bone)}
-  .index a{display:flex;align-items:baseline;gap:12px;padding:14px 0;min-height:44px}
-  .index .n{font-size:22px;min-width:32px}
-  .index .t{margin-top:0}
-  .stage-mark{display:flex;align-items:baseline;gap:14px;padding:48px 0 0}
-  .stage-mark .n{font-size:44px}
-  .stage-mark .t{margin-top:0;max-width:none;font-size:17px}
-  .stage>.body{grid-row:2;border-left:0;padding-top:16px;padding-bottom:72px}
-  .stage .ex,.stage-wide>.ex-board{margin-left:calc(-1 * var(--pad));margin-top:40px}
-  .stage-wide>.ex-board{grid-row:3}
-  .stage-wide>.body-after{grid-row:4;padding-top:40px;padding-bottom:72px}
-  .gov div{grid-template-columns:84px minmax(0,1fr)}
-  .close{padding-top:72px}
-  .built p{font-size:19px}
-  .closing{margin-top:64px;padding:56px 0 72px}
+  .only-m{display:block}
+  .only-m.stack{display:grid}
+  .hide-m{display:none}
+  .fig{width:min(100%,calc(var(--m,390) * 1px))}
+  .fig.bleed{width:calc(100% + 2 * var(--pad));max-width:calc(var(--m,390) * 1px);margin-left:calc(-1 * var(--pad))}
+  .fig.bleed img{border-left:0;border-right:0;border-radius:0}
+  .fig.bleed .app,.fig.bleed figcaption{padding:0 var(--pad)}
+  .full{position:relative}
+  .full::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px}
+  .fig img.blk{width:299px}
+  .cap-m{display:inline}
+
+  .hero .wrap{padding-top:28px;padding-bottom:48px}
+  .hero h1{font-size:clamp(28px,8.7vw,34px);line-height:1.06}
+  .hero h1 span{display:block}
+  .hand-s{font-size:19px;line-height:25px}
+  .hero-cq{margin-top:22px}
+  .hero-grid{display:flex;flex-direction:column}
+  .h-seam{display:none}
+  .hero .h-psa,.hero .h-crm{order:1;width:calc(100% + 2 * var(--pad));max-width:none;margin-left:calc(-1 * var(--pad))}
+  .hero .h-psa .app,.hero .h-crm .app,.hero .fig figcaption{padding:0 var(--pad)}
+  .hero .fig img{border-radius:0}
+  .hero .full{display:none}
+  .hero .h-psa{margin-top:0}
+  .hero .fig img.net{margin-left:var(--pad);border-radius:4px}
+  .hero .h-crm{order:3;margin-top:0}
+  .hero .hand{order:2;margin:12px 0 12px 20px}
+  .hero .hand .hl{width:2px;height:32px;transform-origin:center top;animation-name:draw-y}
+  .hero .hand .hl::before{display:none}
+  .hero .hand .hl::after{display:block;left:-5px;bottom:-2px;top:auto;border-width:9px 6px 0;border-color:transparent;border-top-color:currentColor;animation:head .12s linear .93s both}
+  .demo{order:4}
+  .hero-copy{order:5;margin:32px 0 0}
+  .lede{font-size:18px;line-height:28px}
+  .actions .btn,.actions .cta{width:100%}
+
+  .stage{padding:56px 0 64px}
+  .stage-line .n{font-size:32px;line-height:32px}
+  .stage-line .t{font-size:17px;line-height:22px}
+  h2{font-size:28px;line-height:32px}
+  .aside{font-size:17px;line-height:26px}
+  .intro{padding-top:56px;padding-bottom:48px}
+  .solo p{font-size:17px}
+  .close{padding:64px 0 72px}
+  .built p{font-size:19px;line-height:29px}
+  .closing{margin-top:48px;padding-top:40px}
   .also{display:block}
   .also ul{display:block;margin-top:4px}
   .also a{display:flex;align-items:center;width:max-content;min-height:44px}
   .foot .wrap{grid-template-columns:minmax(0,1fr)}
-  .foot-links{grid-template-columns:minmax(0,1fr);padding-left:0;gap:28px}
-  .foot li a{padding:10px 0;min-height:44px}
-  .foot small{grid-column:1;padding-left:0}
+  .foot-links{grid-template-columns:minmax(0,1fr);gap:28px}
+  .foot li a{padding:11px 0;min-height:44px}
+  .foot small{grid-column:1}
 }
-@container (max-width:599px){
-  .ex-deal .frame.d-lines{margin-left:0;border-radius:0}
-  .ex-deal .frame.d-lines::after{border-left:0;border-right:0}
+@media (prefers-reduced-motion:reduce){
+  html,html:focus-within{scroll-behavior:auto}
+  .hero .hand .hl,.hero .hand .hl::before,.hero .hand .hl::after{animation:none}
+  .btn,.signin summary::after{transition:none}
 }
 </style>
 </head>
@@ -307,7 +411,7 @@ h2{font:600 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.012em;max-w
         <div class="signin-panel">
           <a href="https://vetted.gember.io/">Vetted Portal <span>vetted.gember.io</span></a>
           <a href="https://3g.gember.io/">3Gingers <span>3g.gember.io</span></a>
-          <p>Each workspace emails you a one-time code, or hands staff off to Zoho.</p>
+          <p>Each workspace emails you a one-time code.</p>
         </div>
       </details>
     </nav>
@@ -318,207 +422,355 @@ h2{font:600 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.012em;max-w
 <main id="main">
   <section class="hero on-ink" aria-labelledby="h1">
     <div class="wrap">
-      <div class="hero-copy">
-        <h1 id="h1">Gember is the CRM and PSA for professional services firms.</h1>
-        <p class="setup">Asked which projects were at risk and why, Gember answered from the record:</p>
-        <blockquote class="quote" cite="#fig-chat"><p>“Hours ahead of progress: about 400 of 900 sold hours logged for 24 of 113 points&nbsp;Done.”</p></blockquote>
-        <p class="after">That’s SPL-0014 Contact Center Modernization. The same answer scoped itself to 19 projects, named six <span class="nw">At-risk</span> and one Blocked with the record behind each, and flagged five where the customer still sees <span class="nw">On-track</span>. Where the record ran out, it said so: “The record does not say whether that milestone slipped.” <a class="cite" href="#fig-chat" aria-label="All visible, Chat: screenshot of the chat answer">[All visible, Chat]</a></p>
-        <p class="claim">Gember shows its work. Every answer states its scope and cites its records, and when the record can’t support an answer, it says so.</p>
-        <div class="actions">
-          <a class="btn" href="mailto:hello@gember.io?subject=Gember%20walkthrough">Book a walkthrough</a>
-          <a class="tlink" href="#engagement">Follow an engagement</a>
+      <h1 id="h1"><span>Win the work.</span> <span>Run the work.</span> <span class="l3">Know the numbers.</span></h1>
+      <p class="hand-s">Approve the quote in Gember PSA. The deal appears in Gember CRM.</p>
+      <div class="hero-cq cq">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="lede">Sellers work in Gember CRM. The deal desk and delivery work in Gember PSA. The customer, the priced quote, the SOW and the support tickets move between the two apps, so nobody re-keys them.</p>
+            <div class="actions">
+              <div class="cta">
+                <a class="btn" href="mailto:hello@gember.io?subject=Gember%20walkthrough">Book a walkthrough</a>
+                <p class="alt-mail">or write to <a href="mailto:hello@gember.io?subject=Gember%20walkthrough">hello@gember.io</a></p>
+              </div>
+              <a class="tlink" href="#story">Follow Redfern through both apps</a>
+            </div>
+          </div>
+          <span class="h-seam" aria-hidden="true"></span>
+          <figure class="fig h-psa" id="fig-quote">
+            <p class="app">Gember PSA <span>Quote OPP-0001-Q01</span></p>
+            <picture>
+              <source media="(max-width: 1179px)" srcset="assets/product/hero-psa-m.webp" width="505" height="105">
+              <img src="assets/product/hero-psa.webp" width="640" height="432" fetchpriority="high" alt="Gember PSA quote OPP-0001-Q01, Approved: Contact center phase two for Redfern Health Partners, fixed fee, valid Dec 9, 2026 to Jan 8, 2027. Services: CC1 Workforce Management Rollout, 296 hours, list $63,600.00, line discount 12% approved; CC2 Quality Management Rollout, 168 hours, $35,680.00; CC3 Contact Center Hypercare, 104 hours, $22,160.00. List total $121,440.00, line discounts -$7,632.00, net total $113,808.00 USD, 6.28% off list.">
+            </picture>
+            <img class="strip net only-t" src="assets/product/hero-psa-net.webp" width="218" height="31" decoding="async" alt="" aria-hidden="true">
+            <figcaption><span class="cite">[Redfern, PSA quote]</span> <span class="hide-t">Approved: three catalog services, CC1 discounted 12% and marked approved, $113,808.00 net.</span><span class="cap-t">The approved quote&rsquo;s title and its net total: $113,808.00, 6.28% off list.</span> <a class="full" href="assets/product/larger/psa-quote-services.webp">Larger view<span class="vh"> of Redfern&rsquo;s quote in Gember PSA</span></a></figcaption>
+          </figure>
+          <div class="hand" aria-hidden="true"><span class="hl"></span></div>
+          <figure class="fig h-crm" id="fig-deal">
+            <p class="app">Gember CRM <span>Deal: Contact center phase two</span></p>
+            <picture>
+              <source media="(max-width: 1179px)" srcset="assets/product/hero-crm-m.webp" width="420" height="142">
+              <img src="assets/product/hero-crm.webp" width="540" height="182" fetchpriority="high" alt="Gember CRM deal Contact center phase two for Redfern Health Partners. Amount $113,808.00 from 3 line items. Stage Won, 100% probability, 0 days in stage.">
+            </picture>
+            <figcaption><span class="cite">[Redfern, CRM deal]</span> The deal that approval created on Redfern&rsquo;s company: same name, same $113,808.00. Nina Albright moved it to Won herself. <a class="full" href="assets/product/larger/crm-deal-top.webp">Larger view<span class="vh"> of Redfern&rsquo;s deal in Gember CRM</span></a></figcaption>
+          </figure>
+          <p class="demo">Demo workspaces of both apps, connected to each other. Redfern and every person in these screenshots are invented.</p>
         </div>
       </div>
-      <figure class="ex ex-ask" id="fig-chat">
-        <div class="ex-stage">
-          <div class="frame">
-            <div class="canvas"><img src="assets/product/psa-ask-detail.webp" width="790" height="626" fetchpriority="high" alt="Gember PSA chat. The question: Which projects are at risk right now, and what is driving it? Cite the records. The answer states its scope, all visible customer projects with 19 in scope, then says six projects are internally at-risk and one is blocked, and the other 12 are internally on-track. A table gives each project's internal health with the date it was set, the driver from the record, and customer-reported health. SPL-0010 SD-WAN Branch Rollout is Blocked: carrier circuits for 9 branches have no confirmed install dates (D-001); the customer sees At-risk. IP-001 Intake Portal is At-risk: UAT tester list not started and customer availability for UAT unconfirmed (R-001), with a branding decision also open (I-001); the customer sees On-track. SPL-0014 Contact Center Modernization is At-risk: hours ahead of progress, about 400 of 900 sold hours logged for 24 of 113 points Done, with telephony vendor integration (R-001) the largest open item and draft CR-001 re-baselining the last two Sprints; the customer sees On-track."></div>
-          </div>
-          <span class="src-bar" aria-hidden="true"></span>
-        </div>
-        <figcaption><span class="cite">[All visible, Chat]</span> Gember PSA, demo workspace. A real answer against an invented sample portfolio of 19 projects. <a class="full" href="assets/product/psa-ask.webp">Full screenshot<span class="vh"> of the whole chat answer</span></a></figcaption>
-      </figure>
     </div>
   </section>
 
   <div class="sheet">
-    <section class="wrap" id="engagement" aria-labelledby="h-record">
-      <div class="grid">
-        <div class="body">
-          <h2 id="h-record">One record, from the first conversation to month-end close.</h2>
-          <div class="cols">
-            <div class="prose"><p>Gember CRM and Gember PSA share the customer, the quote, the project, the time and the margin, so nobody re-keys a deal into a project. Run the CRM, the PSA, or both.</p></div>
-            <div class="facts"><p>Each firm gets its own workspace, with its own database schema and its own branding: Gember, designed for your firm. One sign-in, then straight to work. Moving between the CRM and the PSA doesn't ask you to sign in again.</p></div>
-          </div>
-        </div>
+    <section class="wrap intro" id="story" aria-labelledby="h-story">
+      <h2 id="h-story">One customer, both sides.</h2>
+      <div class="prose"><p>Redfern Health Partners is a demo customer. Phase one of its contact center work, <span class="nw">SPL-0014</span>, is in delivery in Gember PSA. Below, the seller wins phase two in Gember CRM, and the work crosses between the apps four times: the customer, the quote, the SOW and a ticket. Every screen names its app. On a wide screen the CRM sits on the left and the PSA on the right.</p></div>
+      <div class="cq map-cq">
+        <div class="map-head lanes" aria-hidden="true"><p class="l">Gember CRM</p><p class="r">Gember PSA</p></div>
+        <ol class="map" aria-label="Redfern, stage by stage">
+          <li><a class="in-l" href="#win"><span class="n">1</span> <span class="t">Win</span><span class="side"><span class="vh">, </span>Gember CRM</span></a><span class="mx to-psa" aria-hidden="true"><span class="hl"></span></span><span class="mlab r" aria-hidden="true">customer</span></li>
+          <li><a class="in-r" href="#price"><span class="n">2</span> <span class="t">Price and sign</span><span class="side"><span class="vh">, </span>Gember PSA, then Gember CRM</span></a><span class="mx to-crm" aria-hidden="true"><span class="hl"></span></span><span class="mlab l" aria-hidden="true">quote, SOW</span></li>
+          <li><a class="in-r" href="#deliver"><span class="n">3</span> <span class="t">Deliver</span><span class="side"><span class="vh">, </span>Gember PSA</span></a></li>
+          <li><a class="in-l" href="#support"><span class="n">4</span> <span class="t">Support</span><span class="side"><span class="vh">, </span>Gember PSA and Gember CRM</span></a><span class="mx two" aria-hidden="true"><span class="hl"></span></span><a class="in-r dup" href="#support" tabindex="-1" aria-hidden="true"><span class="n">4</span> <span class="t">Support</span></a></li>
+          <li><a class="in-r" href="#close" ><span class="n">5</span> <span class="t">Close</span><span class="side"><span class="vh">, </span>Gember PSA</span></a></li>
+          <li><a class="in-l" href="#know"><span class="n">6</span> <span class="t">Know</span><span class="side"><span class="vh">, </span>Both apps</span></a><a class="in-r dup" href="#know" tabindex="-1" aria-hidden="true"><span class="n">6</span> <span class="t">Know</span></a></li>
+        </ol>
       </div>
-      <ol class="index" aria-label="The life of an engagement">
-        <li><a href="#win"><span class="n">1</span><span class="t">Win</span></a></li>
-        <li><a href="#price"><span class="n">2</span><span class="t">Price and sign</span></a></li>
-        <li><a href="#deliver"><span class="n">3</span><span class="t">Deliver</span></a></li>
-        <li><a href="#time"><span class="n">4</span><span class="t">Time and close</span></a></li>
-        <li><a href="#know"><span class="n">5</span><span class="t">Know</span></a></li>
-      </ol>
     </section>
 
-    <div class="wrap">
-      <section class="stage grid" id="win" aria-labelledby="h-win">
-        <div class="stage-mark" aria-hidden="true"><span class="n">1</span><span class="t">Win</span></div>
-        <div class="body">
-          <h2 id="h-win"><span class="vh">Win: </span>Every deal is priced from its service lines.</h2>
-          <div class="cols">
-            <div class="prose">
-              <p>Companies, contacts and deals, with one activity timeline per company and per deal. Line items are services, so a deal’s amount is the sum of the work: $6,900.00 from 2 line items <a class="cite" href="#fig-deal" aria-label="Harbor Analytics, Deal: screenshot of the deal">[Harbor Analytics, Deal]</a>. Quotes get numbers and PDFs.</p>
-            </div>
-            <div class="facts">
-              <p>Mailboxes connect over OAuth2, or IMAP and SMTP, with threading. An assistant inside the CRM has twelve tools, and it asks before it writes anything.</p>
-              <p>Workflows run on deal, ticket and company events. There’s a public API with scoped tokens, and CSV import and export.</p>
-              <p class="muted">Campaigns run from segments and templates, with drip sequences. Custom fields, duplicate merge, a pipeline report and an installable mobile web app round it out.</p>
-            </div>
+    <!-- 1. Win -->
+    <section class="stage" id="win" aria-labelledby="h-win">
+      <div class="wrap"><div class="cq">
+        <div class="stage-head">
+          <p class="stage-line" aria-hidden="true"><span class="n">1</span><span class="t">Win</span><span class="side">In Gember CRM</span></p>
+          <h2 id="h-win"><span class="vh">Win, in Gember CRM: </span>Sellers work the account in Gember CRM.</h2>
+        </div>
+        <div class="lanes seam">
+          <div class="l">
+            <div class="prose"><p>Redfern&rsquo;s company page keeps its contacts, Joanna Pierce and Ben Okafor <a class="cite" href="#fig-contacts">[Redfern, CRM contacts]</a>, and one timeline: Nina Albright&rsquo;s calls, an inbound email and the scoping workshop where phase two took shape <a class="cite" href="#fig-timeline">[Redfern, CRM timeline]</a>. Deals sit on a board by stage, built from service line items <a class="cite" href="#fig-board">[Redfern, CRM board]</a>.</p></div>
+            <div class="facts after"><p>Mail threads in from Gmail or Microsoft 365, or any IMAP and SMTP mailbox. Campaigns and drip sequences track opens. A stale deal raises a reminder, and so does a task that&rsquo;s due. Workflows can run when a deal is created or changes stage.</p></div>
           </div>
-          <figure class="ex ex-deal" id="fig-deal">
-            <div class="frames">
-              <div class="frame d-head"><div class="canvas"><img src="assets/product/crm-deal-detail.webp" width="1208" height="580" loading="lazy" decoding="async" alt="Gember CRM deal: Data center consolidation for Harbor Analytics. Amount $6,900.00 from 2 line items, stage Quote Sent, owner Priya Raman, expected close Dec 25, 2026. Line items: Infrastructure assessment, 1 at $4,500.00, and Architecture workshop, 2 at $1,200.00."></div></div>
-              <div class="frame d-amount alt-crop" aria-hidden="true"><div class="canvas"><img src="assets/product/crm-deal-detail.webp" width="1208" height="580" loading="lazy" decoding="async" alt=""></div></div>
-              <div class="frame d-lines" aria-hidden="true"><div class="canvas"><img src="assets/product/crm-deal-detail.webp" width="1208" height="580" loading="lazy" decoding="async" alt=""></div></div>
-            </div>
-            <figcaption><span class="cite">[Harbor Analytics, Deal]</span> A Gember CRM deal at another demo customer, Harbor Analytics: Data center consolidation at Quote Sent, built from two service lines. <a class="full" href="assets/product/crm-deal.webp">Full screenshot<span class="vh"> of the Harbor Analytics deal</span></a></figcaption>
+        </div>
+        <div class="lanes seam pair win-pair">
+          <div class="l w-ho facts handoff"><span class="hlab">Customer, CRM to PSA</span><p>Redfern and its contacts reach Gember PSA through an outbox, so the deal desk prices against the same customer <a class="cite" href="#fig-customer">[Redfern, PSA customer]</a>. A PSA outage never blocks a save in the CRM.</p></div>
+          <figure class="fig l w-ct" id="fig-contacts" style="--d:367;--t:367;--m:367">
+            <p class="app">Gember CRM <span>Redfern, contacts</span></p>
+            <img src="assets/product/win-contacts.webp" width="367" height="202" loading="lazy" decoding="async" alt="Gember CRM contacts card for Redfern Health Partners: Ben Okafor, ben.okafor@redfern.example, (503) 555-0163; Joanna Pierce, primary, joanna.pierce@redfern.example, (503) 555-0187.">
+            <figcaption><span class="cite">[Redfern, CRM contacts]</span> The contacts card on Redfern&rsquo;s company in Gember CRM: Joanna Pierce, primary, and Ben Okafor. <a class="full" href="assets/product/larger/crm-company.webp">Larger view<span class="vh"> of Redfern&rsquo;s company in Gember CRM</span></a></figcaption>
+          </figure>
+          <div class="hand to-psa" style="--y:424" aria-hidden="true"><span class="hl"></span><span class="hlab">Customer, CRM to PSA</span></div>
+          <figure class="fig r w-cu" id="fig-customer" style="--d:640;--t:667;--m:355">
+            <p class="app">Gember PSA <span>Customer: Redfern Health Partners</span></p>
+            <picture>
+              <source media="(max-width: 759px)" srcset="assets/product/win-customer-m.webp" width="355" height="245">
+              <img src="assets/product/win-customer.webp" width="667" height="520" loading="lazy" decoding="async" alt="Gember PSA customer page for Redfern Health Partners. Projects: PRJ-0001 Contact center phase two, fixed fee, Build, On-track, 17 open; SPL-0014 Contact Center Modernization, fixed fee, Scrum, At-risk, Customer: On-track, 13 open. Contacts: Ben Okafor, Workforce Manager, ben.okafor@redfern.example; Joanna Pierce, Contact Center Director, joanna.pierce@redfern.example.">
+            </picture>
+            <figcaption><span class="cite">[Redfern, PSA customer]</span> <span class="hide-m">Redfern Health Partners in Gember PSA: phase two, <span class="nw">PRJ-0001</span>, with 17 open, and phase one, <span class="nw">SPL-0014</span>, <span class="nw">At-risk</span>, and the same two contacts with the same emails. Both contacts are linked to their CRM records: the sync created Ben Okafor here and linked Joanna Pierce, who was already in the PSA.</span><span class="only-m cap-m">Redfern&rsquo;s contacts in Gember PSA: Ben Okafor, Workforce Manager, and Joanna Pierce, Contact Center Director.</span> <a class="full" href="assets/product/larger/psa-customer.webp">Larger view<span class="vh"> of Redfern in Gember PSA</span></a></figcaption>
+          </figure>
+            <figure class="fig l w-tl" id="fig-timeline" style="--d:640;--t:725;--m:360">
+              <p class="app">Gember CRM <span>Redfern, timeline</span></p>
+              <div class="hide-m"><img src="assets/product/win-timeline.webp" width="725" height="418" loading="lazy" decoding="async" alt="Gember CRM timeline for Redfern Health Partners. Dec 5, 2026, call (outbound), Nina Albright: Budget review follow-up. Budget approved. Joanna needs the SOW signed this month to start in January. Nov 29, call: Schedule and headcount check with Ben. Ben confirmed 120 agents across two shifts and twelve months of interval data for forecasting. Nov 24, email (inbound): Re: Phase two scope. Nov 18, meeting: Phase two scoping workshop. Joanna and Ben want workforce management and quality scoring live before the spring enrollment peak. Agreed to price both, plus four weeks of hypercare after go-live."></div>
+              <div class="only-m stack">
+                <img class="strip" src="assets/product/win-tl-m1.webp" width="360" height="52" loading="lazy" decoding="async" alt="Dec 5, 2026 10:54 a.m., call (outbound), Nina Albright: Budget review follow-up.">
+                <img class="strip" src="assets/product/win-tl-m2.webp" width="360" height="56" loading="lazy" decoding="async" alt="Nov 29, 2026 10:54 a.m., call (outbound), Nina Albright: Schedule and headcount check with Ben.">
+              </div>
+              <figcaption><span class="cite">[Redfern, CRM timeline]</span> <span class="hide-m">Redfern&rsquo;s company timeline in Gember CRM, newest first: two calls, an inbound email and the scoping workshop, each under Nina Albright.</span><span class="only-m cap-m">The top two entries on Redfern&rsquo;s timeline in Gember CRM, both calls by Nina Albright: Budget review follow-up on Dec 5, 2026, and Schedule and headcount check with Ben on Nov 29.</span> <a class="full" href="assets/product/larger/crm-company.webp">Larger view<span class="vh"> of Redfern&rsquo;s company and timeline in Gember CRM</span></a></figcaption>
+            </figure>
+            <figure class="fig l w-bd" id="fig-board" style="--d:505;--t:505;--m:300">
+              <p class="app">Gember CRM <span>Deal board</span></p>
+              <picture>
+                <source media="(max-width: 759px)" srcset="assets/product/win-board-m.webp" width="300" height="299">
+                <img src="assets/product/win-board.webp" width="505" height="248" loading="lazy" decoding="async" alt="Gember CRM deal board, Quote Sent and Won columns. Quote Sent (1), $6,900: Data center consolidation, Harbor Analytics. Won (2), $135,248: Contact center phase two, Redfern Health Partners, $113,808, Nina Albright, 0 days in stage.">
+              </picture>
+              <figcaption><span class="cite">[Redfern, CRM board]</span> <span class="hide-m">The deal board. Contact center phase two sits in Won at $113,808, beside another demo customer&rsquo;s deal.</span><span class="only-m cap-m">The Won column of the deal board: Contact center phase two, Redfern Health Partners, $113,808, Nina Albright.</span> <a class="full" href="assets/product/larger/crm-board.webp">Larger view<span class="vh"> of the deal board in Gember CRM</span></a></figcaption>
+            </figure>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 2. Price and sign -->
+    <section class="stage" id="price" aria-labelledby="h-price">
+      <div class="wrap"><div class="cq">
+        <div class="stage-head">
+          <p class="stage-line" aria-hidden="true"><span class="n">2</span><span class="t">Price and sign</span><span class="side">In Gember PSA, then Gember CRM</span></p>
+          <h2 id="h-price"><span class="vh">Price and sign, in Gember PSA, then Gember CRM: </span>The PSA prices it and gets it signed. The CRM deal shows where it stands.</h2>
+        </div>
+        <div class="lanes seam">
+          <div class="l prose"><p>The deal desk builds a versioned quote from the service catalog. A quote with a missing bill rate or cost band can&rsquo;t be submitted. A line discounted past its creator&rsquo;s cap needs a line approval<span class="hide-t">, like the 12% on CC1 <a class="cite" href="#fig-quote">[Redfern, PSA quote]</a></span>. Approval makes the quote valid for 30 days and sends it to the CRM, which creates the deal on Redfern&rsquo;s company and logs its arrival on the timeline <a class="cite" href="#fig-account">[Redfern, CRM company]</a>.</p></div>
+          <div class="r prose handoff"><span class="hlab">SOW, PSA to CRM</span><p>The SOW is generated from the quote. In Dropbox Sign the customer signs first, then your firm. A signature can also be recorded by hand with an attestation, as this one was <a class="cite" href="#fig-approval">[Redfern, PSA approval]</a>. Each SOW event, sent, signed or void, updates the SOW on the CRM deal: number, version, status, signed date and the signed PDF <a class="cite" href="#fig-sow">[Redfern, CRM SOW]</a>.</p></div>
+        </div>
+        <div class="lanes seam pair">
+          <figure class="fig r bleed" id="fig-approval" style="--d:495;--t:495;--m:390">
+            <p class="app">Gember PSA <span>Quote OPP-0001-Q01, further down</span></p>
+            <img src="assets/product/price-psa.webp" width="495" height="372" loading="lazy" decoding="async" alt="Gember PSA quote, lower cards. Approvals: 1. Sales manager: Approved, Marcus Hale on Dec 9, 2026. SOW signature: SOW-OPP-0001-Q01-V01: signed. Envelope completed (Manual). Buttons: Download signed PDF, Signature details. Next steps: Project: PRJ-0001 Contact center phase two, active.">
+            <figcaption><span class="cite">[Redfern, PSA approval]</span> Further down the same quote: approved by Marcus Hale, sales manager, on Dec 9, 2026; the SOW marked signed, recorded by hand; next step, project <span class="nw">PRJ-0001</span>, active. <a class="full" href="assets/product/larger/psa-quote-approvals.webp">Larger view<span class="vh"> of the approvals and SOW signature on Redfern&rsquo;s quote in Gember PSA</span></a></figcaption>
+          </figure>
+          <div class="hand to-crm" style="--y:186" aria-hidden="true"><span class="hl"></span><span class="hlab">SOW, PSA to CRM</span></div>
+          <figure class="fig l bleed" id="fig-sow" style="--d:430;--t:430;--m:390;--off:36">
+            <p class="app">Gember CRM <span>Deal: Contact center phase two</span></p>
+            <img src="assets/product/price-crm.webp" width="430" height="312" loading="lazy" decoding="async" alt="Gember CRM deal, SOW card. Number SOW-OPP-0001-Q01-V01, version 1, status Signed, signed Dec 9, 2026, terms https://terms.example/standard. Buttons: Open SOW, Signed PDF.">
+            <figcaption><span class="cite">[Redfern, CRM SOW]</span> The SOW card on the CRM deal: SOW-OPP-0001-Q01-V01, version 1, Signed, Dec 9, 2026, with Open SOW and Signed PDF. <a class="full" href="assets/product/larger/crm-deal-sow.webp">Larger view<span class="vh"> of the SOW card on Redfern&rsquo;s deal in Gember CRM</span></a></figcaption>
           </figure>
         </div>
-      </section>
+        <p class="aside-s after">The signature doesn&rsquo;t move the deal. Nina moved it to Won herself.</p>
+      </div></div>
+    </section>
 
-      <section class="stage grid" id="price" aria-labelledby="h-price">
-        <div class="stage-mark" aria-hidden="true"><span class="n">2</span><span class="t">Price and sign</span></div>
-        <div class="body">
-          <h2 id="h-price"><span class="vh">Price and sign: </span>A quote with a missing bill rate or cost band can’t be submitted.</h2>
-          <div class="cols">
-            <div class="prose">
-              <p>Opportunities and versioned quotes are built from your service catalog. Each line snapshots the service’s version, hours, role hours, list price and cost at the moment it was quoted.</p>
-            </div>
-            <ol class="chain" aria-label="From quote to signed SOW">
-              <li>The quote is built from your catalog.</li>
-              <li>A line discounted past its creator’s cap needs a line approval first.</li>
-              <li>Approval makes the quote valid for 30 days.</li>
-              <li>A copy goes to the CRM, which matches or creates the company and the deal.</li>
-              <li>The SOW is generated from the quote.</li>
-              <li>The customer signs first, in Dropbox Sign.</li>
-              <li>Your firm countersigns.<span class="note">A signed copy can also be recorded by hand, with an attestation.</span></li>
-            </ol>
-          </div>
+    <!-- 3. Deliver -->
+    <section class="stage" id="deliver" aria-labelledby="h-deliver">
+      <div class="wrap"><div class="cq">
+        <div class="stage-head">
+          <p class="stage-line" aria-hidden="true"><span class="n">3</span><span class="t">Deliver</span><span class="side">In Gember PSA</span></p>
+          <h2 id="h-deliver"><span class="vh">Deliver, in Gember PSA: </span>Done needs acceptance evidence. Blocked needs a reason.</h2>
         </div>
-      </section>
-
-      <section class="stage stage-wide grid" id="deliver" aria-labelledby="h-deliver">
-        <div class="stage-mark" aria-hidden="true"><span class="n">3</span><span class="t">Deliver</span></div>
-        <div class="body">
-          <h2 id="h-deliver"><span class="vh">Deliver: </span>Done needs acceptance evidence. Blocked needs a reason.</h2>
-          <div class="cols">
-            <div class="prose">
-              <p>Each project has a kanban with five columns, and every move writes an audit event. Cards are proposed or confirmed, and each one shows hours used against planned <a class="cite" href="#fig-board" aria-label="IP-001, Board: screenshot of the board">[IP-001, Board]</a>. How strict the board is depends on the work.</p>
-            </div>
-            <div class="facts">
-              <dl class="gov">
-                <div><dt>Strict</dt><dd>Fixed-fee SOW work. A card can’t move to Done without acceptance evidence, or to Blocked without a reason.</dd></div>
-              </dl>
-              <p>Standard and Light profiles cover time and materials, retainers and internal builds.</p>
-            </div>
-          </div>
+        <div class="lanes">
+          <div class="l prose"><p>Phase one, <span class="nw">SPL-0014</span>, runs on its own board in Gember PSA under the Strict profile. A card can&rsquo;t reach Done without acceptance evidence, or Blocked without a reason, and every move lands in the audit log <a class="cite" href="#fig-spl-board">[<span class="nw">SPL-0014</span>, PSA board]</a>. Health is two values: internal health reads <span class="nw">At-risk</span>, customer-reported health reads <span class="nw">On-track</span>.</p></div>
+          <div class="r facts"><p>Customers get a portal with an allow-listed view of their projects. Paste a meeting transcript, and its actions, decisions, risks and possible scope changes wait for the project manager to accept, edit or dismiss. Standard and Light profiles cover time and materials, retainers and internal builds.</p></div>
         </div>
-        <figure class="ex ex-board" id="fig-board">
-          <div class="frames">
-            <div class="frame b-main"><div class="canvas"><img src="assets/product/psa-board-detail.webp" width="1590" height="694" loading="lazy" decoding="async" alt="Gember PSA board for the Intake Portal project. Badges read Internal: At-risk and Customer: On-track. The instruction line reads: Drag cards to change status. Done needs acceptance evidence; Blocked needs a reason. Five columns, Backlog, Ready, In progress, Blocked and Done, hold task cards marked Proposed or Confirmed with hours used against planned, such as 38.0/40h. The Blocked card shows its reason: Waiting on customer branding decision. A note under the board reads: Strict profile. Every move is recorded in the audit log."></div></div>
-            <div class="frame b-rule alt-crop" aria-hidden="true"><div class="canvas"><img src="assets/product/psa-board-detail.webp" width="1590" height="694" loading="lazy" decoding="async" alt=""></div></div>
-            <div class="frame b-hours alt-crop" aria-hidden="true"><div class="canvas"><img src="assets/product/psa-board-detail.webp" width="1590" height="694" loading="lazy" decoding="async" alt=""></div></div>
+        <figure class="fig wide after" id="fig-spl-board" style="--d:1210;--t:895;--m:390">
+          <p class="app">Gember PSA <span>Board: <span class="nw">SPL-0014</span> Contact Center Modernization</span></p>
+          <div class="stack">
+            <picture>
+              <source media="(max-width: 759px)" srcset="assets/product/deliver-blocked.webp" width="299" height="112">
+              <source media="(max-width: 1179px)" srcset="assets/product/deliver-t.webp" width="895" height="435">
+              <img class="blk" src="assets/product/deliver-board.webp" width="1210" height="372" loading="lazy" decoding="async" alt="Gember PSA board, Contact Center Modernization. Badges: Internal: At-risk, Customer: On-track. Instruction: Drag cards to change status. Done needs acceptance evidence; Blocked needs a reason. Columns Product Backlog (4), Ready (6), In progress (3) and Blocked (0, Drop a card here or add one.).">
+            </picture>
+            <div class="hide-t"><img class="rule-d" src="assets/product/deliver-rule.webp" width="930" height="45" loading="lazy" decoding="async" alt="Under the board: Strict profile. A card can&rsquo;t move to Done without acceptance evidence. A card can&rsquo;t move to Blocked without a reason. Every move is recorded in the audit log."></div>
+            <div class="only-t stack rule-s">
+              <img class="strip" src="assets/product/deliver-rule-0.webp" width="84" height="28" loading="lazy" decoding="async" alt="Under the board: Strict profile.">
+              <img class="strip" src="assets/product/deliver-rule-1.webp" width="329" height="28" loading="lazy" decoding="async" alt="A card can&rsquo;t move to Done without acceptance evidence.">
+              <img class="strip" src="assets/product/deliver-rule-2.webp" width="272" height="28" loading="lazy" decoding="async" alt="A card can&rsquo;t move to Blocked without a reason.">
+              <img class="strip" src="assets/product/deliver-rule-3.webp" width="229" height="28" loading="lazy" decoding="async" alt="Every move is recorded in the audit log.">
+            </div>
           </div>
-          <figcaption><span class="cite">[IP-001, Board]</span> IP-001 Intake Portal, the project the chat flagged. Internal health At-risk and customer-reported On-track, set separately. Gember PSA, demo workspace. <a class="full" href="assets/product/psa-board.webp">Full screenshot<span class="vh"> of the IP-001 board</span></a></figcaption>
+          <figcaption><span class="cite">[<span class="nw">SPL-0014</span>, PSA board]</span> <span class="hide-t">The <span class="nw">SPL-0014</span> Contact Center Modernization board under the Strict profile, with its rule printed under the columns. Blocked is empty.</span><span class="cap-t hide-m">In progress, Blocked and Done on the <span class="nw">SPL-0014</span> board, and the Strict profile rule printed under the board, one sentence to a line. Blocked is empty.</span><span class="only-m cap-m">The empty Blocked column on the <span class="nw">SPL-0014</span> board, and the Strict profile rule printed under the board, one sentence to a line.</span> Larger views: <a class="full" href="assets/product/larger/psa-board.webp">left columns<span class="vh"> of the <span class="nw">SPL-0014</span> board in Gember PSA</span></a>, <a class="full" href="assets/product/larger/psa-board-right.webp">right columns<span class="vh"> of the <span class="nw">SPL-0014</span> board, with Done and the Strict profile rule</span></a></figcaption>
         </figure>
-        <div class="body body-after">
-          <div class="cols">
-            <div class="prose">
-              <p>The project keeps its own RAID log and decision log, change requests with a recommendation and an approver, milestones with separate baseline and target dates, acceptance records per milestone with a seven-day deemed-acceptance clock, a RACI, and Sprints for Scrum projects. Service tickets with an SLA sit next to the customer and the project, and the CRM mirrors them.</p>
-            </div>
-            <div class="facts">
-              <p>Health is two values, internal and customer-reported, each with a reason, a date and who set it.</p>
-              <p>Customers get a portal with an allow-listed view of their projects: customer-reported health, milestones, updates, and documents to review.</p>
-              <p>Paste a meeting transcript, and the action items, decisions, risks, issues and possible scope changes wait in a review queue for the project manager to accept, edit or dismiss.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div></div>
+    </section>
 
-      <section class="stage grid" id="time" aria-labelledby="h-time">
-        <div class="stage-mark" aria-hidden="true"><span class="n">4</span><span class="t">Time and close</span></div>
-        <div class="body">
-          <h2 id="h-time"><span class="vh">Time and close: </span>Nobody approves their own time.</h2>
-          <div class="cols">
-            <div class="prose">
-              <p>A weekly timesheet with a task-by-day grid. Submit for approval; approved entries lock and feed the budget view. The project’s PM approves time, and a person’s manager approves their time off. When a PM logs time on their own project, it routes past them: “Your entry. Goes to Jordan Ellis.” <a class="cite" href="#fig-approvals" aria-label="IP-001, Approvals: screenshot of the approvals queue">[IP-001, Approvals]</a></p>
+    <!-- 4. Support -->
+    <section class="stage" id="support" aria-labelledby="h-support">
+      <div class="wrap"><div class="cq">
+        <div class="stage-head">
+          <p class="stage-line" aria-hidden="true"><span class="n">4</span><span class="t">Support</span><span class="side">In Gember PSA and Gember CRM</span></p>
+          <h2 id="h-support"><span class="vh">Support, in Gember PSA and Gember CRM: </span>The ticket lives in Gember PSA. The account team sees it in Gember CRM.</h2>
+        </div>
+        <div class="lanes seam">
+          <div class="l prose"><p>When a firm runs both apps, tickets live in the PSA with their SLA, next to the customer and the project. The CRM keeps a read-only copy on the company, so the seller sees every open ticket before the next call. A reply typed in the CRM goes to the PSA, and so does an internal note: Nina typed hers on <span class="nw">PTK-0001</span> in the CRM, and it reached the PSA <a class="cite" href="#fig-ticket-psa">[<span class="nw">PTK-0001</span>, PSA ticket]</a>.</p></div>
+          <div class="r facts handoff"><span class="hlab">Ticket to the CRM, reply to the PSA</span><p>The same ticket, open in both apps, with the same conversation <a class="cite" href="#fig-ticket-crm">[<span class="nw">PTK-0001</span>, CRM ticket]</a>. CRM workflows can fire when a ticket is created or changes status.</p></div>
+        </div>
+        <div class="lanes seam pair">
+          <figure class="fig r" id="fig-ticket-psa" style="--d:640;--t:750;--m:390;--off:54">
+            <p class="app">Gember PSA <span>Ticket <span class="nw">PTK-0001</span></span></p>
+            <div class="hide-m"><img src="assets/product/support-psa.webp" width="750" height="508" loading="lazy" decoding="async" alt="Gember PSA ticket. New, High priority, service, SLA due Dec 10, 2026 1:04 PM. Description: since the billing queue pilot went live, callback requests that callers leave after 6 pm don&rsquo;t show up in the morning queue. Conversation: Dana Whitfield to the customer by email: Thanks, Joanna. We&rsquo;ve reproduced it on the pilot queue. Riley will send a fix plan by Thursday. Nina Albright, internal note, api: Joanna raised this on our budget call. She signed phase two today, so please keep her posted daily until the callbacks are fixed."></div>
+            <div class="only-m stack">
+              <img class="strip" src="assets/product/support-psa-m1.webp" width="385" height="32" loading="lazy" decoding="async" alt="Gember PSA ticket badges: New, High priority, service, SLA due Dec 10, 2026 1:04 PM.">
+              <img class="strip" src="assets/product/support-psa-m2.webp" width="360" height="35" loading="lazy" decoding="async" alt="Nina Albright, internal note, api, Dec 9, 2026 1:04 PM.">
             </div>
-            <div class="facts">
-              <p>Month-end close runs from a checklist. Invoice drafts export as CSV.</p>
-              <p class="aside">Accounting stays the book of record. Gember prepares drafts; it doesn’t issue invoices or calculate tax.</p>
+            <figcaption><span class="cite">[<span class="nw">PTK-0001</span>, PSA ticket]</span> <span class="hide-m"><span class="nw">PTK-0001</span> in Gember PSA, after-hours callback requests missing from the morning queue: High priority, SLA due Dec 10, 2026 1:04 PM. Dana Whitfield replied to the customer; Nina Albright&rsquo;s note came from the CRM.</span><span class="only-m cap-m"><span class="nw">PTK-0001</span> in Gember PSA: New, High priority, SLA due Dec 10, 2026 1:04 PM. Below, the header of Nina Albright&rsquo;s internal note, tagged api.</span> <a class="full" href="assets/product/larger/psa-ticket.webp">Larger view<span class="vh"> of <span class="nw">PTK-0001</span> in Gember PSA</span></a></figcaption>
+          </figure>
+          <div class="hand two" style="--y:390" aria-hidden="true"><span class="hl"></span><span class="hlab">Ticket to the CRM, reply to the PSA</span></div>
+          <figure class="fig l" id="fig-ticket-crm" style="--d:640;--t:750;--m:390">
+            <p class="app">Gember CRM <span>Ticket <span class="nw">PTK-0001</span></span></p>
+            <div class="hide-m"><img src="assets/product/support-crm.webp" width="750" height="560" loading="lazy" decoding="async" alt="Gember CRM ticket, badges New, High, Service via email, Lives in Gember PSA. Notice: This ticket lives in Gember PSA. Its status and assignee change there, and replies you send here are posted there too. Conversation: the original request, Dana Whitfield&rsquo;s reply to the customer by email, and Nina Albright&rsquo;s internal note with the same text as in the PSA."></div>
+            <div class="only-m stack">
+              <img class="strip" src="assets/product/support-crm-m1.webp" width="390" height="32" loading="lazy" decoding="async" alt="Gember CRM ticket badges: New, High, Service, via email, Lives in Gember PSA.">
+              <img class="strip" src="assets/product/support-crm-m2.webp" width="380" height="30" loading="lazy" decoding="async" alt="Nina Albright, Wed Dec 9, 2026 1:04 p.m., Internal note.">
             </div>
-          </div>
-          <figure class="ex ex-approvals" id="fig-approvals">
-            <div class="frame"><div class="canvas"><img src="assets/product/psa-approvals.webp" width="1172" height="600" loading="lazy" decoding="async" alt="Gember PSA approvals, Submitted time. The table notes: You cannot approve your own entries. The project manager's own entry on IP-001 reads: Your entry. Goes to Jordan Ellis. Two entries from Marco Silva on IP-001 show Approve and Return buttons."></div></div>
-            <figcaption><span class="cite">[IP-001, Approvals]</span> IP-001 Intake Portal. The PM approves the team’s time; their own entry goes to someone else. Gember PSA, demo workspace. <a class="full" href="assets/product/psa-approvals.webp">Full screenshot<span class="vh"> of the IP-001 approvals</span></a></figcaption>
+            <figcaption><span class="cite">[<span class="nw">PTK-0001</span>, CRM ticket]</span> <span class="hide-m">The same ticket in Gember CRM, marked Lives in Gember PSA, with the same conversation.</span><span class="only-m cap-m">The same ticket in Gember CRM, marked Lives in Gember PSA. Below, the header of Nina Albright&rsquo;s internal note.</span> <a class="full" href="assets/product/larger/crm-ticket.webp">Larger view<span class="vh"> of <span class="nw">PTK-0001</span> in Gember CRM</span></a></figcaption>
           </figure>
         </div>
-      </section>
+      </div></div>
+    </section>
 
-      <section class="stage grid" id="know" aria-labelledby="h-know">
-        <div class="stage-mark" aria-hidden="true"><span class="n">5</span><span class="t">Know</span></div>
-        <div class="body">
-          <h2 id="h-know"><span class="vh">Know: </span>Margin below your line is flagged mid-project.</h2>
-          <div class="cols">
-            <div class="prose">
-              <p>Forecast margin is saved nightly for every customer project, and a forecast below your line is flagged: SPL-0014 Contact Center Modernization forecasts 30.5% against 35% <a class="cite" href="#fig-margin" aria-label="SPL-0014, Margin: screenshot of the margin table">[SPL-0014, Margin]</a>. Where an input is missing, Gember says Unknown and counts what’s missing: Partial, 6 inputs missing <a class="cite" href="#fig-margin" aria-label="IP-001, Margin: screenshot of the margin table">[IP-001, Margin]</a>. Once there’s history, the page shows how each forecast moved over 30 days.</p>
-            </div>
-            <div class="facts">
-              <p>Revenue follows ASC 606. These are management forecasts, not the accounting record.</p>
-              <p>The portfolio dashboard shows health, open and overdue tasks, budget burn and recent activity, from the same record.</p>
-            </div>
+    <!-- 5. Close -->
+    <section class="stage" id="close" aria-labelledby="h-close-stage">
+      <div class="wrap"><div class="cq">
+        <div class="stage-head">
+          <p class="stage-line" aria-hidden="true"><span class="n">5</span><span class="t">Close</span><span class="side">In Gember PSA</span></p>
+          <h2 id="h-close-stage"><span class="vh">Close, in Gember PSA: </span>Nobody approves their own time.</h2>
+        </div>
+        <div class="lanes">
+          <div class="l prose"><p>Timesheets are weekly. The project manager approves the team&rsquo;s time, and when the PM logs time on their own project it routes past them. Riley Castellanos runs <span class="nw">SPL-0014</span>: her own entry reads &ldquo;Your entry. Goes to Jordan Ellis.&rdquo; and Tomasz Novak&rsquo;s wait for her <a class="cite" href="#fig-approvals">[<span class="nw">SPL-0014</span>, PSA approvals]</a>. Month-end close runs from a checklist, and invoice drafts export as CSV.</p></div>
+          <p class="r aside">Accounting stays the book of record. Gember prepares drafts; it doesn&rsquo;t issue invoices or calculate tax.</p>
+        </div>
+        <figure class="fig wide bleed after" id="fig-approvals" style="--d:1080;--t:460;--m:390">
+          <p class="app">Gember PSA <span>Approvals, as Riley Castellanos</span></p>
+          <div class="stack">
+            <picture>
+              <source media="(max-width: 1179px)" srcset="assets/product/close-head-m.webp" width="460" height="80">
+              <img src="assets/product/close-head.webp" width="1080" height="80" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            </picture>
+            <picture>
+              <source media="(max-width: 1179px)" srcset="assets/product/close-rows-m.webp" width="460" height="272">
+              <img src="assets/product/close-rows.webp" width="1080" height="272" loading="lazy" decoding="async" alt="Gember PSA approvals for Riley Castellanos, Submitted time. Note: You cannot approve your own entries. Dec 4, Riley Castellanos, SPL-0014, PM Riley Castellanos, General, 3.00h: Your entry. Goes to Jordan Ellis. Tomasz Novak, SPL-0014, PM Riley Castellanos, General, 7.00h on Nov 30, Dec 1, Dec 2, Dec 3 and Dec 4, each with Approve, Reason and Return.">
+            </picture>
           </div>
-          <figure class="ex ex-margin" id="fig-margin">
-            <div class="frame"><div class="canvas"><img src="assets/product/psa-margin.webp" width="1172" height="756" loading="lazy" decoding="async" alt="Gember PSA margin table. Columns: revenue to date, margin to date, forecast revenue and forecast margin. SPL-0014 Contact Center Modernization is the first row: revenue to date $48,631.58, margin to date $17,976.63 or 37.0%, forecast revenue $140,000.00, and forecast margin 30.5% in red, Below threshold. IP-001 Intake Portal shows revenue to date $25,614.04, margin to date Unknown, forecast revenue $60,000.00, and forecast margin Unknown, Partial, 6 inputs missing. SPL-0001, SPL-0002 and SPL-0003 forecast 36.8%, 54.8% and 47.7%."></div></div>
-            <figcaption><span class="cite">[SPL-0014, Margin]</span> SPL-0014 Contact Center Modernization, the project whose hours are running ahead of progress, sits first at 30.5%. IP-001 Intake Portal reads Unknown until its inputs are recorded. Gember PSA, demo workspace. <a class="full" href="assets/product/psa-margin.webp">Full screenshot<span class="vh"> of the margin table</span></a></figcaption>
+          <figcaption><span class="cite">[<span class="nw">SPL-0014</span>, PSA approvals]</span> Approvals for Riley Castellanos, <span class="nw">SPL-0014</span>&rsquo;s project manager. Her entry goes to Jordan Ellis; Tomasz Novak&rsquo;s five <span class="nw">SPL-0014</span> entries wait for her. The rows between, for other people and for another project, are cut from this view.<span class="cap-t"> This frame shows only Hours and Actions: the top row is Riley&rsquo;s entry, and below it are Tomasz Novak&rsquo;s five.</span> <a class="full" href="assets/product/larger/psa-approvals.webp">Larger view<span class="vh"> of Riley Castellanos&rsquo;s approvals in Gember PSA</span></a></figcaption>
+        </figure>
+      </div></div>
+    </section>
+
+    <!-- 6. Know -->
+    <section class="stage" id="know" aria-labelledby="h-know">
+      <div class="wrap"><div class="cq">
+        <div class="stage-head">
+          <p class="stage-line" aria-hidden="true"><span class="n">6</span><span class="t">Know</span><span class="side">In both apps</span></p>
+          <h2 id="h-know"><span class="vh">Know, in both apps: </span>The pipeline in the CRM. The margin in the PSA. An assistant in each.</h2>
+        </div>
+        <div class="know-a">
+          <div class="prose"><p>Forecast margin is saved nightly, and a project forecasting below your line is flagged mid-project: <span class="nw">SPL-0014</span> forecasts 30.5% against a 35% line <a class="cite" href="#fig-margin">[<span class="nw">SPL-0014</span>, PSA margin]</a>. Phase two, <span class="nw">PRJ-0001</span>, reads Unknown, with 1 input missing, until the record can support a number. Revenue follows ASC 606; these are management forecasts, not the accounting record.</p></div>
+          <figure class="fig bleed" id="fig-margin" style="--d:905;--t:905;--m:390">
+            <p class="app">Gember PSA <span>Margin</span></p>
+            <picture>
+              <source media="(max-width: 759px)" srcset="assets/product/know-margin-m.webp" width="390" height="201">
+              <img src="assets/product/know-margin.webp" width="905" height="255" loading="lazy" decoding="async" alt="Gember PSA margin table. SPL-0014 Contact Center Modernization: revenue to date $48,631.58, margin to date $17,976.63 (37.0%), forecast revenue $140,000.00, forecast margin 30.5%, Below threshold. IP-001 Intake Portal: revenue to date $25,614.04, margin to date Unknown, forecast revenue $60,000.00, forecast margin Unknown, Partial, 6 inputs missing. PRJ-0001 Contact center phase two: $0.00 to date, forecast revenue $113,808.00, forecast margin Unknown, Partial, 1 input missing.">
+            </picture>
+            <figcaption><span class="cite">[<span class="nw">SPL-0014</span>, PSA margin]</span> The margin page. <span class="nw">SPL-0014</span> forecasts 30.5%, below threshold. <span class="nw">PRJ-0001</span>, phase two, carries the quote&rsquo;s $113,808.00 as forecast revenue and reads Unknown until its last input is in.<span class="only-m cap-m"> Rows, top to bottom: <span class="nw">SPL-0014</span>, <span class="nw">IP-001</span>, <span class="nw">PRJ-0001</span>.</span> <a class="full" href="assets/product/larger/psa-margin.webp">Larger view<span class="vh"> of the margin page in Gember PSA</span></a></figcaption>
           </figure>
-          <div class="cols ask">
-            <div class="prose">
-              <p>Chat is the home page. A scope control sets what an answer covers: one project, my portfolio, one customer, or all visible projects, worked out from what you can see at the moment you ask. Answers state their scope and cite records, like <span class="cite">[PROJECT-CODE, RAID ref]</span>, from approved sources only. <a class="cite" href="#fig-chat" aria-label="All visible, Chat: screenshot of the chat answer">[All visible, Chat]</a></p>
-            </div>
-            <div class="facts">
-              <p>Watchers ask a saved question daily, weekly or monthly, compare the answer with the last run, and email the owner when it needs attention.</p>
-              <p>Each person can connect their own Claude to the record, with a personal token they can revoke.</p>
-            </div>
+        </div>
+        <div class="lanes seam after">
+          <div class="l">
+            <figure class="fig bleed" id="fig-pipeline" style="--d:555;--t:555;--m:390">
+              <p class="app">Gember CRM <span>Pipeline report</span></p>
+              <img src="assets/product/know-pipeline.webp" width="555" height="115" loading="lazy" decoding="async" alt="Gember CRM pipeline report cards: win rate, last 90 days, 67%, 2 won, 1 lost; won, last 90 days, $135,248.">
+              <figcaption><span class="cite">[All deals, CRM pipeline]</span> The CRM pipeline report: 67% win rate (2 won, 1 lost) and $135,248 won in the last 90 days, Redfern&rsquo;s deal included. <a class="full" href="assets/product/larger/crm-pipeline.webp">Larger view<span class="vh"> of the pipeline report in Gember CRM</span></a></figcaption>
+            </figure>
+            <div class="prose after"><p>The CRM has a pipeline report, and revenue as bookings from won deals: $135,248 won in the last 90 days, at a 67% win rate <a class="cite" href="#fig-pipeline">[All deals, CRM pipeline]</a>. In the CRM, Ask Gember works across companies, contacts, deals, tickets and tasks with fourteen tools. Each change it proposes shows as a preview and runs only after you confirm.</p></div>
+          </div>
+          <div class="r">
+            <figure class="fig" id="fig-answer" style="--d:640;--t:760;--m:380">
+              <p class="app">Gember PSA <span>Ask Gember</span></p>
+              <picture>
+                <source media="(max-width: 759px)" srcset="assets/product/know-ask-m.webp" width="380" height="325">
+                <img src="assets/product/know-ask.webp" width="760" height="666" loading="lazy" decoding="async" alt="Gember PSA Ask Gember. Question: Give me a short status for Redfern Health Partners: each project&rsquo;s health, the biggest risk, and open tickets. Keep it to a short list. Answer: Redfern Health Partners: two active projects. SPL-0014 Contact Center Modernization: internal At-risk, customer-reported On-track, biggest risk R-001 Telephony vendor integration for screen pop and call recording, high impact, high probability, 1 open ticket. PRJ-0001 Contact center phase two: On-track and On-track, none recorded, 0 open tickets. SPL-0014 detail: about 400 of 900 sold hours logged for 24 of 113 points Done; open ticket PTK-0001; 13 open Product Backlog items; Sprint 3 runs 2026-11-30 to 2026-12-13. PRJ-0001 detail: 17 open tasks, 0 overdue, 0 blocked, expected start 2027-01-11, last milestone 2027-03-05, no risks, tickets or decisions recorded. Links to SPL-0014 and PTK-0001.">
+              </picture>
+              <figcaption><span class="cite">[Redfern, PSA answer]</span> <span class="hide-m">A new chat in Gember PSA on Dec 9, 2026: the question, the answer&rsquo;s table and the detail for both projects, with links to <span class="nw">SPL-0014</span> and <span class="nw">PTK-0001</span>. Its 17 open tasks for <span class="nw">PRJ-0001</span> match the 17 open on Redfern&rsquo;s PSA customer page.</span><span class="only-m cap-m">The answer&rsquo;s table in Gember PSA: Redfern Health Partners, two active projects, with internal and customer-reported health for <span class="nw">SPL-0014</span> and <span class="nw">PRJ-0001</span>.</span> <a class="full" href="assets/product/larger/psa-ask.webp">Larger view<span class="vh"> of the Ask Gember answer in Gember PSA</span></a></figcaption>
+            </figure>
+            <div class="prose after"><p>In the PSA, Ask Gember looks up any record you can open, computes counts and totals on the server, and links the records behind its answer. Asked for Redfern&rsquo;s status, it gave both projects&rsquo; health and <span class="nw">SPL-0014</span>&rsquo;s biggest risk, and linked <span class="nw">SPL-0014</span> and its open ticket, <span class="nw">PTK-0001</span> <a class="cite" href="#fig-answer">[Redfern, PSA answer]</a>.</p></div>
           </div>
         </div>
-      </section>
-    </div>
+      </div></div>
+    </section>
+
+    <!-- Back on the account -->
+    <section class="stage" id="account" aria-labelledby="h-account">
+      <div class="wrap"><div class="cq">
+        <div class="stage-head">
+          <p class="stage-line" aria-hidden="true"><span class="t">Back on the account</span><span class="side">In Gember CRM</span></p>
+          <h2 id="h-account"><span class="vh">Back on the account, in Gember CRM: </span>The PSA&rsquo;s work shows up on the CRM account.</h2>
+        </div>
+        <div class="lanes seam acct">
+          <div class="r prose"><p>Redfern&rsquo;s company page in the CRM now carries the open ticket that lives in the PSA, and its timeline records the quote that arrived from the PSA and Nina&rsquo;s move to Won <a class="cite" href="#fig-account">[Redfern, CRM company]</a>. Open deals reads &ldquo;No open deals&rdquo; because the deal is Won. The signed SOW stays on the deal <a class="cite" href="#fig-sow">[Redfern, CRM SOW]</a>.</p></div>
+          <div class="l stack">
+            <figure class="fig" id="fig-account" style="--d:640;--t:730;--m:390">
+              <p class="app">Gember CRM <span>Company: Redfern Health Partners</span></p>
+              <div class="stack">
+                <picture>
+                  <source media="(max-width: 759px)" srcset="assets/product/account-m.webp" width="390" height="47">
+                  <img src="assets/product/account-head.webp" width="730" height="445" loading="lazy" decoding="async" alt="Gember CRM company page, Redfern Health Partners: Commercial, (503) 555-0142. Open deals: No open deals. Open tickets: PTK-0001, After-hours callback requests missing from the morning queue, New.">
+                </picture>
+                <div class="only-m stack">
+                  <img class="strip" src="assets/product/account-tix-1.webp" width="291" height="42" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                  <img class="strip" src="assets/product/account-tix-2.webp" width="359" height="42" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                </div>
+                <picture>
+                  <source media="(max-width: 759px)" srcset="assets/product/account-tl-m.webp" width="390" height="197">
+                  <img src="assets/product/account-tl.webp" width="725" height="348" loading="lazy" decoding="async" alt="Timeline, Dec 9, 2026. 1:02 p.m.: Stage changed from Qualified to Won. Moved by Nina Albright. 1:00 p.m.: Quote OPP-0001-Q01 received from Gember PSA. Gember PSA quote OPP-0001-Q01 version 1. Status: approved. Currency: USD. Contract: fixed_fee. Valid until: 2027-01-08. Opportunity: OPP-0001. Source: Account team. Expected start: 2027-01-11. Net total: 113808.00.">
+                </picture>
+              </div>
+              <figcaption><span class="cite">[Redfern, CRM company]</span> <span class="hide-m">Redfern Health Partners in Gember CRM: no open deals after the win, and <span class="nw">PTK-0001</span> open, mirrored from the PSA. Below it, the top of its timeline: moved to Won by Nina Albright, and quote OPP-0001-Q01 received from Gember PSA with its net total.</span><span class="only-m cap-m">Redfern Health Partners in Gember CRM, with <span class="nw">PTK-0001</span> open on the company page, mirrored from the PSA. Below it, the top of its timeline: moved to Won by Nina Albright, and quote OPP-0001-Q01 received from Gember PSA.</span> <a class="full" href="assets/product/larger/crm-company.webp">Larger view<span class="vh"> of Redfern&rsquo;s company in Gember CRM</span></a></figcaption>
+            </figure>
+          </div>
+          <div class="hand to-crm" style="--y:341" aria-hidden="true"><span class="hl"></span><span class="hlab">Ticket, from Gember PSA</span></div>
+          <div class="hand to-crm" style="--y:503" aria-hidden="true"><span class="hl"></span><span class="hlab">Quote, from Gember PSA</span></div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- Run one, or both -->
+    <section class="stage" id="both" aria-labelledby="h-both">
+      <div class="wrap"><div class="cq">
+        <div class="stage-head">
+          <h2 id="h-both">Run the CRM, the PSA, or both.</h2>
+        </div>
+        <div class="lanes seam solo">
+          <div class="l"><h3>Gember CRM on its own</h3><p>Quotes with numbers and PDFs, straight from a deal. Tickets live in the CRM, with an SLA due time set by priority and reminders for unassigned tickets and tickets past their SLA. Each customer can get a private ticket link that needs no login, can be revoked, expires, shows only that company&rsquo;s tickets and never shows an internal message. Plus the timeline, email, campaigns, workflows, CSV import and export, and a public API with scoped tokens.</p></div>
+          <div class="r"><h3>Gember PSA on its own</h3><p>The service catalog, versioned quotes, SOWs and e-signature, governed delivery, weekly time and approvals, month-end close, forecast margin and the customer portal.</p></div>
+        </div>
+        <div class="both">
+          <h3 class="both-h">Both, connected</h3>
+          <ul>
+            <li><span class="dir to-psa"><span class="hl" aria-hidden="true"></span>CRM to PSA</span><span class="p">CRM companies and contacts go to the PSA through an outbox.</span></li>
+            <li><span class="dir to-crm"><span class="hl" aria-hidden="true"></span>PSA to CRM</span><span class="p">An approved PSA quote creates a deal on the matching CRM company, with its service lines and total.</span></li>
+            <li><span class="dir to-crm"><span class="hl" aria-hidden="true"></span>PSA to CRM</span><span class="p">Sent, signed and void SOW events update the SOW on that deal.</span></li>
+            <li><span class="dir two"><span class="hl" aria-hidden="true"></span>Both ways</span><span class="p">The PSA owns tickets. The CRM shows read-only copies, and a ticket or reply created in the CRM posts to the PSA.</span></li>
+          </ul>
+        </div>
+        <p class="tenancy">Each firm gets its own workspace, with its own database schema and its own branding. One sign-in, with a one-time email code, and moving between the CRM and the PSA doesn&rsquo;t ask you to sign in again.</p>
+      </div></div>
+    </section>
   </div>
 
   <section class="close on-ink" aria-labelledby="h-close">
     <div class="wrap">
-      <div class="grid built">
-        <div class="body">
-          <p>Kris Stam spent twenty years building delivery organizations, fifteen of them owning the services P&amp;L. Gember came out of that work.</p>
-          <a class="tlink" href="https://www.threegingers.net/">Built by 3Gingers Consulting</a>
-        </div>
+      <div class="built">
+        <p>Kris Stam spent twenty years building delivery organizations, fifteen of them owning the services P&amp;L. Gember came out of that work.</p>
+        <a class="tlink" href="https://www.threegingers.net/">Built by 3Gingers Consulting</a>
       </div>
-      <div class="grid closing">
-        <div class="body">
-          <h2 id="h-close"><span>Win the work.</span> <span>Run the work.</span> <span>Know the numbers.</span></h2>
-          <div class="actions">
-            <a class="btn" href="mailto:hello@gember.io?subject=Gember%20walkthrough">Book a walkthrough</a>
-            <a class="mail" href="mailto:hello@gember.io?subject=Gember%20walkthrough">hello@gember.io</a>
-          </div>
-          <div class="also">
-            <p>Already working in Gember? Sign in to your workspace:</p>
-            <ul>
-              <li><a href="https://vetted.gember.io/">Vetted Portal</a></li>
-              <li><a href="https://3g.gember.io/">3Gingers</a></li>
-            </ul>
-          </div>
+      <div class="closing">
+        <h2 id="h-close">See both apps on a call.</h2>
+        <div class="actions">
+          <a class="btn" href="mailto:hello@gember.io?subject=Gember%20walkthrough">Book a walkthrough</a>
+          <a class="mail" href="mailto:hello@gember.io?subject=Gember%20walkthrough">hello@gember.io</a>
+        </div>
+        <div class="also">
+          <p>Already working in Gember? Sign in to your workspace:</p>
+          <ul>
+            <li><a href="https://vetted.gember.io/">Vetted Portal</a></li>
+            <li><a href="https://3g.gember.io/">3Gingers</a></li>
+          </ul>
+          <p class="note">Each workspace emails you a one-time code.</p>
         </div>
       </div>
     </div>
@@ -532,7 +784,7 @@ h2{font:600 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.012em;max-w
       <nav aria-labelledby="f-ws">
         <p class="label" id="f-ws">Workspaces</p>
         <ul>
-          <li><a href="https://vetted.gember.io/">Vetted Portal</a><a class="sub" href="https://vetted.gember.io/">vetted.gember.io</a></li>
+          <li><a href="https://vetted.gember.io/">Vetted Portal<span class="sub">vetted.gember.io</span></a></li>
           <li><a href="https://3g.gember.io/">3Gingers</a></li>
         </ul>
       </nav>
@@ -545,7 +797,7 @@ h2{font:600 clamp(30px,3.3vw,46px)/1.06 var(--sans);letter-spacing:-.012em;max-w
         </ul>
       </nav>
     </div>
-    <small>© 2026 3Gingers Consulting</small>
+    <small>&copy; 2026 3Gingers Consulting</small>
   </div>
 </footer>
 
