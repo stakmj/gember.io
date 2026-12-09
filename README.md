@@ -1,39 +1,39 @@
 # gember.io
 
-The product site for Gember, the CRM and PSA for professional services firms. One static page in the Copper & Ink brand, served by GitHub Pages from the repo root. No build step, no external requests.
+The product site for Gember CRM and Gember PSA, for professional services firms. One static page in the Copper & Ink brand, served by GitHub Pages from the repo root. No build step, no external requests.
 
-    index.html            the page
-    fonts/                Archivo and Newsreader, woff2
-    assets/product/       real Gember screenshots from a demo workspace (2x webp)
-    assets/favicon.svg    app icon
-    assets/og.png         1200x630 social card (source: assets/og-source.html)
+    index.html                the page
+    fonts/                    Archivo and Newsreader, woff2
+    assets/product/           one WebP per screenshot crop, cut from real captures of the two demo apps
+    assets/product/larger/    the larger views, opened from each caption's "Larger view" link
+    assets/favicon.svg        app icon
+    assets/og.png             1200x630 social card
+    assets/og-source.html     the page og.png is rendered from
 
 ## The page
 
-The hero quotes a real Gember chat answer, "Hours ahead of progress: about 400 of 900 sold hours logged for 24 of 113 points Done.", next to the screenshot it came from. It comes from the demo workspace's 18-project sample portfolio. Before replacing it, check the new answer row by row against the record: the demo's model can miscount health across a portfolio that size. A copper bar draws beside the quoted lines on load; it's the page's only animation and it stays still under reduced motion. Below the hero, one bone sheet follows an engagement in five numbered stages (Win, Price and sign, Deliver, Time and close, Know). Each stage pairs a claim with a framed screenshot, and the copy cites its screenshots in the product's own bracket style, such as `[IP-001, Margin]`.
+The h1 is "Win the work. Run the work. Know the numbers." Under it, the hero shows the quote hand-off on both apps at once: Redfern Health Partners' approved quote in Gember PSA on the right, the deal it created in Gember CRM on the left, with the same $113,808.00 on the same row and a copper line drawing from one to the other. That line is the page's only animation; under reduced motion it's drawn from the start.
 
-Screenshots are cropped with CSS only. Each figure is a size container, and each frame in it shows one region of its screenshot, set as fractions of the image (`--x0`, `--x1`, `--y0`, `--y1`), so the pixels are scaled and clipped but never edited. The regions change with the container width to keep the UI text legible, and every caption links the full screenshot. If a screenshot is replaced, recheck its crops.
+Below the hero, one bone sheet follows Redfern, an invented customer, through six stages (Win, Price and sign, Deliver, Support, Close, Know), then back to its CRM company page and a "Run one, or both" section. On wide screens the CRM sits in the left lane and the PSA in the right, with a seam between them. Copper on the sheet means one thing: something crossing from one app to the other. Captions cite their screenshots in the product's bracket style, such as `[Redfern, PSA quote]`.
 
-Sign-in to the two workspaces (Vetted Portal, 3Gingers) is a `<details>` disclosure in the header, so it works without JavaScript. The small inline script only closes it on Escape, an outside click, or when focus leaves it.
+## Screenshots
+
+Every frame on the page is its own pre-cut WebP, so a phone downloads only the crops it shows. Frames with a different crop for narrower screens use `<picture>`; frames shown at only some widths are lazy and `display:none` where they're hidden, so they never download there.
+
+The crops and the larger views were cut from captures of the two demo apps by a script kept with the design notes, not in this repo. A larger view is the biggest part of a capture that still leaves out what the page doesn't show, so no link opens a whole capture. To replace a screenshot, re-cut its crops and its larger view from the new capture with that script.
 
 ## Run it
 
     python3 -m http.server 8080
 
-Then open http://localhost:8080/. Opening `index.html` from disk also works, though Chrome logs a CORS error for the two preloaded fonts under `file://`.
+Then open http://localhost:8080/.
 
 ## Social card
 
-`assets/og.png` is a headless Chrome render of `assets/og-source.html` at exactly 1200x630. Re-render it after changing the source, serving the repo over http so the fonts load.
+`assets/og.png` is a headless Chrome capture of `assets/og-source.html` at exactly 1200x630. Serve the repo over http (as above) and capture http://localhost:8080/assets/og-source.html, so the fonts and images load.
 
 ## Brand
 
 Ink `#17120F`, ash `#2A2320`, bone `#EDE6DC`, copper `#E2703A`, copper text on bone `#A84A18`, warm grey `#8A7E74` (large text only), muted text `#655B52` on bone and `#A89C91` on ink, hairline `#3A322C` on ink.
 
-Archivo for structure, headings, labels and numbers; Newsreader for reading text and the one dry aside. Copper marks what to look at or act on: the button, the source bar, citations, focus rings, and the single point in the mark.
-
-The gember lockup is inline SVG outlines of Archivo Bold, never live text.
-
-## Open items
-
-- Contact email is `hello@gember.io` (header, hero, close, footer). The mailbox must exist before this goes live.
+Archivo for structure, headings, labels and numbers; Newsreader for reading text and the one dry aside. The gember lockup is inline SVG outlines of Archivo Bold, never live text.
